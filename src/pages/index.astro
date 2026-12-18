@@ -27,7 +27,7 @@ const plannerWa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 import Concept from '../components/Concept.astro';
 import step1 from '../assets/step-1.jpg';
 import step2 from '../assets/step-2.jpg';
-import step3 from '../assets/step-3.jpg';
+import step3 from '../assets/step-3-vinyl.jpg';
 import step4 from '../assets/step-4.jpg';
 const stepImages = [step1, step2, step3, step4];
 const steps = [
@@ -589,15 +589,15 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
     }
     .steps__row {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      /* every column the same width, so every image the same size; the
+         first text still lines up with the page's left edge */
+      padding-inline: max(0px, calc(var(--container-pad) - var(--sp-lg)));
     }
     .steps__item {
       padding: var(--sp-lg);
     }
-    .steps__item:first-child {
-      padding-left: var(--container-pad);
-    }
     .steps__item:last-child {
-      border-right: 0;
+      border-right-color: transparent;
     }
     .making__grid {
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
