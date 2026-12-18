@@ -23,6 +23,10 @@ import Logo from './Logo.astro';
   // It stays in the page flow, so showing it never pushes the content.
   const nav = document.querySelector<HTMLElement>('.nav');
   if (nav) {
+    const setHeight = () =>
+      document.documentElement.style.setProperty('--nav-h', `${nav.offsetHeight}px`);
+    setHeight();
+    new ResizeObserver(setHeight).observe(nav);
     let last = window.scrollY;
     let ticking = false;
     const update = () => {
@@ -54,6 +58,10 @@ import Logo from './Logo.astro';
     top: 0;
     z-index: 60;
     background-color: transparent;
+    /* a soft paper wash so the links stay legible over a photograph */
+    background-image: linear-gradient(rgb(236 229 216 / 0.8), rgb(236 229 216 / 0));
+    /* The bar floats: the page starts under it (see global.css, .nav + *). */
+    margin-bottom: calc(-1 * var(--nav-h));
     transition:
       transform 0.35s var(--ease-out),
       background-color 0.35s var(--ease-out),

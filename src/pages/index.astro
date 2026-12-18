@@ -249,6 +249,11 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
   }
 
   /* ── hero ─────────────────────────────────────────────────── */
+  /* The hero runs up under the floating header: no spacer border, the text
+     makes room itself and the photographs reach the top of the screen. */
+  .hero {
+    border-top: 0;
+  }
   .hero__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -257,7 +262,7 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
     display: flex;
     flex-direction: column;
     gap: var(--sp-md);
-    padding: var(--sp-xl) var(--container-pad) var(--sp-2xl);
+    padding: calc(var(--nav-h) + var(--sp-xl)) var(--container-pad) var(--sp-2xl);
   }
   .hero h1 {
     font-size: clamp(44px, 5.6vw, 104px);
@@ -563,7 +568,7 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
     }
     .hero__text {
       justify-content: center;
-      padding: var(--sp-2xl) var(--sp-3xl) var(--sp-2xl)
+      padding: calc(var(--nav-h) + var(--sp-xl)) var(--sp-3xl) var(--sp-2xl)
         max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
     }
     .hero__photos {

@@ -192,6 +192,47 @@ a:hover {
   color: var(--c-ink);
 }
 
+/* The header floats over the top of the page. Whatever comes first keeps
+   its place below it with a transparent border, so its own background runs
+   up under the bar. --nav-h is measured by Nav.astro; these are the
+   server-side guesses. */
+:root {
+  --nav-h: 88px;
+}
+@media (min-width: 900px) {
+  :root {
+    --nav-h: 110px;
+  }
+}
+.nav + * {
+  border-top: var(--nav-h) solid transparent;
+}
+
+/* Everything clickable eases between states. :where keeps this at zero
+   specificity, so a component's own transition still wins. */
+:where(a, button, label, summary, [role='button']) {
+  transition:
+    color 0.22s var(--ease-out),
+    background-color 0.22s var(--ease-out),
+    background-size 0.3s var(--ease-out),
+    border-color 0.22s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+/* Text links: a pink thread draws itself under the words on hover. */
+:where(p, li, dd, td, small) a:not(.btn),
+a.tap {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+}
+:where(p, li, dd, td, small) a:not(.btn):hover,
+a.tap:hover {
+  background-size: 100% 2px;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
