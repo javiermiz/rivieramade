@@ -5,19 +5,17 @@ import Logo from './Logo.astro';
 <header class="nav">
   <div class="container nav__bar">
     <a href="/" class="nav__mark" aria-label="Riviera Made — home">
-      <Logo size={30} color="var(--c-sea)" />
-      <span class="nav__word">riviera made</span>
+      <Logo />
     </a>
     <nav class="nav__links">
-      <a class="cap nav__link" href="/#collection">What we make</a>
-      <a class="cap nav__link" href="/#price">Price</a>
-      <a class="cap nav__link" href="/venues">Where we go</a>
-      <a class="cap nav__link" href="/planners">Planners</a>
-      <a class="cap nav__link" href="/faq">Questions</a>
-      <a class="cap nav__link nav__link--cta" href={whatsapp}>Get a quote</a>
+      <a class="nav__link" href="/#collection">What we make</a>
+      <a class="nav__link" href="/#how">How it works</a>
+      <a class="nav__link" href="/#price">Prices</a>
+      <a class="nav__link" href="/planners">Planners</a>
+      <a class="nav__link" href="/corporate">Corporate</a>
+      <a class="nav__link nav__link--cta" href={whatsapp}>Message us →</a>
     </nav>
   </div>
-  <div class="container"><hr class="rule" /></div>
 </header>
 
 <style>
@@ -29,35 +27,41 @@ import Logo from './Logo.astro';
     padding-block: var(--sp-md);
   }
   .nav__mark {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2xs);
     color: var(--c-ink);
   }
-  .nav__mark:hover { color: var(--c-ink); }
-  .nav__word {
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    white-space: nowrap;
+  .nav__mark:hover {
+    color: var(--c-ink);
   }
   .nav__links {
     display: flex;
     align-items: center;
     gap: var(--sp-md);
   }
-  .nav__link { color: var(--c-ink); }
-  .nav__link:not(.nav__link--cta) { display: none; }
+  .nav__link {
+    color: var(--c-ink);
+    font-size: 15.5px;
+    font-weight: 500;
+  }
+  .nav__link:hover {
+    color: var(--c-sea);
+  }
+  .nav__link:not(.nav__link--cta) {
+    display: none;
+  }
   .nav__link--cta {
-    border-bottom: var(--stroke-hair) solid var(--c-ochre);
-    padding-bottom: 5px;
+    color: var(--c-sea);
+    font-weight: 600;
   }
 
   @media (min-width: 900px) {
-    .nav__bar { padding-block: var(--sp-xl); }
-    .nav__mark { gap: 15px; }
-    .nav__word { font-size: 16px; letter-spacing: 0.18em; }
-    .nav__links { gap: var(--sp-2xl); }
-    .nav__link:not(.nav__link--cta) { display: inline; }
+    .nav__bar {
+      padding-block: var(--sp-lg);
+    }
+    .nav__links {
+      gap: var(--sp-xl);
+    }
+    .nav__link:not(.nav__link--cta) {
+      display: inline;
+    }
   }
 </style>

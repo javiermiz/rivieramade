@@ -24,16 +24,16 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Newsreader',
+      name: 'Familjen Grotesk',
       cssVariable: '--font-display',
-      weights: [400, 500],
-      styles: ['normal', 'italic'],
+      weights: [500, 600, 700],
+      styles: ['normal'],
       subsets: ['latin'],
-      fallbacks: ['Georgia', 'Times New Roman', 'serif'],
+      fallbacks: ['Helvetica Neue', 'Arial', 'sans-serif'],
     },
     {
       provider: fontProviders.google(),
-      name: 'Figtree',
+      name: 'Familjen Grotesk',
       cssVariable: '--font-body',
       weights: [400, 500, 600],
       styles: ['normal'],

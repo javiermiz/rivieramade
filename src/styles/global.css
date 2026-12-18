@@ -1,6 +1,9 @@
 /* ============================================================
    RIVIERA MADE — foundation
-   Direction: "Isla" · desktop 1440px · mobile 375px
+   Direction: "Taller" · desktop 1440px · mobile 375px
+   Two sisters, made by hand, no pose. One family (Familjen Grotesk),
+   materials for colour — cotton canvas, kraft, charcoal ink, blue thread —
+   and one ornament: the dashed stitch.
 
    Layout convention: section > container > content.
      section    owns vertical rhythm (padding-block, stack gap)
@@ -13,30 +16,34 @@
 
 :root {
   /* --- Colour --- */
-  --c-paper: #f6f3ec;
-  --c-sand: #e7decd;
-  --c-shell: #efdcd0;
-  --c-mist: #dce5e0;
-  --c-ink: #1f2b27;
-  --c-sea: #2a5d53;
-  --c-ochre: #c98a4b;
+  /* Names kept so every component follows; values are the Taller palette. */
+  --c-paper: #ece5d8;   /* manta — cotton canvas */
+  --c-sand: #c7a57b;    /* kraft */
+  --c-shell: #f6f1e8;   /* card stock */
+  --c-mist: #e2d9c8;
+  --c-ink: #262421;     /* carbón */
+  --c-sea: #2e5aa6;     /* hilo — the blue thread */
+  --c-ochre: #2e5aa6;   /* accents follow the thread */
+  --c-kraft-deep: #8a6a43;
 
-  --c-body: #414f4a;
-  --c-quiet: #5c6a65;
-  --c-faint: #64716b;
-  --c-rule: #e0d9cb;
+  --c-body: #3b3833;
+  --c-quiet: #6b645a;
+  --c-faint: #7a7368;
+  --c-rule: #d3c9b7;
+
+  --stitch: 2px dashed rgb(46 90 166 / 0.5);
 
   /* On the ink section only. */
-  --c-ink-fg: #dce3df;
-  --c-ink-head: #f4f1ea;
-  --c-ink-body: #9eaaa4;
-  --c-ink-faint: #93a09a;
+  --c-ink-fg: #e9e2d4;
+  --c-ink-head: #f6f1e8;
+  --c-ink-body: #b9b0a2;
+  --c-ink-faint: #a39a8c;
 
   /* --- Type ---
      --font-display and --font-body come from the fonts block in
      astro.config.mjs, and already carry their own metric-matched fallbacks.
      The literal stacks after them are the belt to that braces. */
-  --f-display: var(--font-display), Georgia, 'Times New Roman', serif;
+  --f-display: var(--font-display), 'Helvetica Neue', Arial, sans-serif;
   --f-body: var(--font-body), 'Helvetica Neue', Arial, sans-serif;
 
   /* --- Layout ---
@@ -154,10 +161,17 @@ h1,
 h2,
 h3 {
   font-family: var(--f-display);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   text-wrap: balance;
+}
+
+/* The old direction set emphasis in italic serif; here it is just ink. */
+h1 i,
+h2 i,
+h3 i {
+  font-style: normal;
 }
 
 p {
@@ -170,7 +184,7 @@ a {
 }
 
 a:hover {
-  color: var(--c-ochre);
+  color: var(--c-ink);
 }
 
 a:focus-visible,
@@ -237,7 +251,13 @@ button:focus-visible {
 }
 
 .arch {
-  border-radius: 999px 999px 18px 18px;
+  border-radius: 4px;
+}
+
+/* The one ornament: a stitched edge, like a seam on the tote. */
+.stitch {
+  border: var(--stitch);
+  border-radius: 6px;
 }
 
 /* ============================================================
@@ -246,7 +266,7 @@ button:focus-visible {
 
 .cap {
   font-family: var(--f-body);
-  font-weight: 400;
+  font-weight: 600;
   font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -261,7 +281,7 @@ button:focus-visible {
 }
 
 .pill {
-  border: var(--stroke-hair) solid #ddd6c8;
+  border: var(--stitch);
   border-radius: 999px;
   padding: 10px 18px;
   color: var(--c-body);
@@ -278,14 +298,15 @@ button:focus-visible {
   gap: var(--sp-xs);
   background: var(--c-ink);
   color: var(--c-paper);
-  padding: 21px 40px;
-  border-radius: 999px;
+  padding: 17px 26px;
+  border-radius: 4px;
   font-family: var(--f-body);
-  font-weight: 400;
-  font-size: 13px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
   min-height: 56px;
+  white-space: nowrap;
   transition: background 0.25s var(--ease-out);
 }
 
@@ -300,7 +321,7 @@ button:focus-visible {
 }
 
 .btn--light:hover {
-  background: var(--c-ochre);
+  background: var(--c-sand);
   color: var(--c-ink);
 }
 

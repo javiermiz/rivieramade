@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riviera Made — tres direcciones de marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,800;62..125,900&family=Gloock&family=Work+Sans:wght@400;500;600&family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,sans-serif;background:#d9d6d0;color:#111}
+  .intro{max-width:1100px;margin:0 auto;padding:48px 24px 24px;font-size:16px;line-height:1.6}
+  .intro h1{font-size:28px;margin-bottom:8px}
+  .board{max-width:1180px;margin:32px auto 72px;box-shadow:0 20px 60px rgb(0 0 0/.18)}
+  .label{max-width:1180px;margin:0 auto;padding:0 4px;font:600 13px/1.4 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#444}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+
+  /* ───────────── A · IMPRENTA ───────────── */
+  .a{--paper:#F3EFE6;--ink:#161616;--red:#E3432B;background:var(--paper);color:var(--ink);font-family:Archivo,sans-serif;font-variation-settings:"wdth" 100}
+  .a .cond{font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.86}
+  .a nav{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;border-bottom:2px solid var(--ink)}
+  .a .logo{display:flex;align-items:center;gap:12px}
+  .a .logo b{font-variation-settings:"wdth" 62;font-weight:900;font-size:30px;letter-spacing:.01em}
+  .a .logo i{font-style:normal;color:var(--red);font-size:24px;line-height:1}
+  .a nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+  .a nav .cta{background:var(--red);color:var(--paper);padding:10px 16px}
+  .a .hero{display:grid;grid-template-columns:1.25fr .75fr;border-bottom:2px solid var(--ink)}
+  .a .hero h2{font-size:132px;padding:40px 40px 24px}
+  .a .hero h2 span{color:var(--red)}
+  .a .hero p{padding:0 40px 40px;font-size:19px;max-width:46ch;line-height:1.5}
+  .a .hero .ph{border-left:2px solid var(--ink);position:relative}
+  .a .stamp{position:absolute;left:-58px;bottom:36px;width:116px;height:116px;border-radius:50%;background:var(--red);color:var(--paper);display:grid;place-items:center;text-align:center;font:800 11px/1.25 Archivo;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-12deg);padding:14px}
+  .a .cat{display:grid;grid-template-columns:repeat(4,1fr)}
+  .a .item{padding:24px;border-right:1px solid var(--ink)}
+  .a .item:last-child{border-right:0}
+  .a .num{font:500 13px/1 Archivo;letter-spacing:.1em;color:var(--red)}
+  .a .item h3{font-size:44px;margin:10px 0 14px}
+  .a .item dl{font-size:13.5px;line-height:1.5;border-top:1px solid var(--ink)}
+  .a .item dl div{display:flex;justify-content:space-between;border-bottom:1px solid rgb(0 0 0/.15);padding:6px 0}
+  .a .price{font-variation-settings:"wdth" 62;font-weight:900;font-size:64px;margin-top:14px;font-variant-numeric:tabular-nums}
+  .a .spec{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+  .a .spec>div{padding:24px 40px}
+  .a .spec>div+div{border-left:2px solid var(--ink)}
+  .sw{display:flex;gap:10px;margin-top:12px}
+  .sw span{width:84px;height:84px;display:flex;align-items:flex-end;padding:6px;font:500 11px/1.2 system-ui}
+
+  /* ───────────── B · PAPELERÍA DE HOTEL ───────────── */
+  .b{--bone:#FBF8F2;--navy:#15233F;--coral:#EE7457;--sea:#CFE2DC;background:var(--bone);color:var(--navy);font-family:"Work Sans",sans-serif}
+  .b .serif{font-family:Gloock,serif;font-weight:400}
+  .b nav{display:flex;justify-content:space-between;align-items:center;padding:22px 48px}
+  .b .crest{display:flex;align-items:center;gap:14px}
+  .b .oval{width:62px;height:42px;border:1.5px solid var(--navy);border-radius:50%;display:grid;place-items:center;font:20px Gloock}
+  .b .crest small{display:block;font:600 10px/1 "Work Sans";letter-spacing:.22em;text-transform:uppercase;margin-top:4px}
+  .b .crest strong{font:24px Gloock;font-weight:400}
+  .b nav ul{display:flex;gap:30px;list-style:none;font-size:14px}
+  .b nav .cta{border:1.5px solid var(--navy);border-radius:999px;padding:9px 18px}
+  .b .stripe{height:8px;background:repeating-linear-gradient(-45deg,var(--coral) 0 14px,var(--bone) 14px 22px,var(--navy) 22px 36px,var(--bone) 36px 44px)}
+  .b .hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:64px 48px;align-items:center}
+  .b .hero h2{font-size:84px;line-height:1}
+  .b .hero h2 em{font-style:normal;color:var(--coral)}
+  .b .hero p{font-size:18px;line-height:1.6;margin:22px 0 28px;max-width:44ch}
+  .b .btn{display:inline-block;background:var(--navy);color:var(--bone);border-radius:999px;padding:15px 26px;font-weight:600}
+  .b .card{background:#fff;padding:14px 14px 48px;box-shadow:0 14px 30px rgb(21 35 63/.14);transform:rotate(2deg);position:relative}
+  .b .card .ph{height:360px}
+  .b .card figcaption{position:absolute;bottom:14px;left:16px;font:18px Gloock}
+  .b .postmark{position:absolute;top:-26px;right:-22px;width:110px;height:110px;border:2px solid var(--coral);border-radius:50%;color:var(--coral);display:grid;place-items:center;text-align:center;font:600 10px/1.3 "Work Sans";letter-spacing:.14em;text-transform:uppercase;transform:rotate(14deg);background:rgb(251 248 242/.85)}
+  .b .tags{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:0 48px 56px}
+  .b .tag{background:var(--sea);border-radius:10px 10px 10px 10px;padding:22px 20px;position:relative;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%,0 16%)}
+  .b .tag::before{content:"";position:absolute;left:14px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--bone)}
+  .b .tag h3{font:28px/1.05 Gloock;margin:24px 0 10px}
+  .b .tag p{font-size:14px;line-height:1.5}
+  .b .tag .p{font:40px Gloock;margin-top:14px}
+  .b .tag:nth-child(2){background:var(--coral);color:var(--bone)}
+  .b .tag:nth-child(3){background:var(--navy);color:var(--bone)}
+  .b .tag:nth-child(4){background:#E9DFC9}
+  .b .spec{display:grid;grid-template-columns:1fr 1fr;padding:32px 48px 44px;border-top:1px solid rgb(21 35 63/.2);gap:48px}
+
+  /* ───────────── C · TALLER ───────────── */
+  .c{--canvas:#ECE5D8;--kraft:#C7A57B;--char:#262421;--thread:#2E5AA6;background:var(--canvas);color:var(--char);font-family:"Familjen Grotesk",sans-serif}
+  .c nav{display:flex;justify-content:space-between;align-items:center;padding:24px 44px}
+  .c .wm{font-weight:700;font-size:26px;letter-spacing:-.02em;position:relative}
+  .c .wm::after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:2px dashed var(--thread)}
+  .c nav ul{display:flex;gap:28px;list-style:none;font-size:15px}
+  .c nav .cta{color:var(--thread);font-weight:600}
+  .c .hero{display:grid;grid-template-columns:.9fr 1.1fr;min-height:520px}
+  .c .hero .txt{padding:56px 44px;display:flex;flex-direction:column;justify-content:space-between}
+  .c .hero h2{font-size:76px;line-height:.98;letter-spacing:-.035em;font-weight:600}
+  .c .hero p{font-size:19px;line-height:1.55;max-width:40ch;margin-top:22px}
+  .c .btn{display:inline-flex;gap:10px;align-items:center;background:var(--char);color:var(--canvas);padding:16px 24px;border-radius:4px;font-weight:600;margin-top:28px;align-self:flex-start}
+  .c .note{font-size:14px;color:#6b645a;margin-top:12px}
+  .c .photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:6px}
+  .c .photos .big{grid-row:1/3}
+  .c .steps{display:grid;grid-template-columns:repeat(4,1fr);background:var(--kraft);color:var(--char)}
+  .c .step{padding:26px 24px;border-right:2px dashed rgb(38 36 33/.35)}
+  .c .step:last-child{border-right:0}
+  .c .step b{font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+  .c .step h3{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:10px 0 6px}
+  .c .step p{font-size:15px;line-height:1.45}
+  .c .cat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:36px 44px}
+  .c .prod{background:#F6F1E8;border:2px dashed rgb(46 90 166/.45);padding:20px;border-radius:6px}
+  .c .prod h4{font-size:22px;font-weight:600;letter-spacing:-.02em}
+  .c .prod p{font-size:14px;line-height:1.45;margin:6px 0 14px;color:#57514a}
+  .c .prod .p{font-size:30px;font-weight:700}
+  .c .spec{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:28px 44px 44px;border-top:1px solid rgb(38 36 33/.18)}
+  .why{max-width:1180px;margin:-48px auto 0;padding:18px 24px 0;font-size:15px;line-height:1.6;color:#222}
+  .why b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Riviera Made — tres direcciones de marca</h1>
+  <p>Mismo nombre y dominio. Cada dirección es una maqueta de portada con logo, tipografía, paleta y catálogo, pensada para que un <b>wedding planner</b> la entienda en 5 segundos. Las fotos son las de hoy, solo de relleno: en todas las direcciones se cambian por fotos reales.</p>
+</div>
+
+<!-- ═══════════════ A ═══════════════ -->
+<div class="label">A · Imprenta — el taller de serigrafía como marca</div>
+<section class="board a">
+  <nav>
+    <div class="logo"><i>⌖</i><b>RIVIERA MADE</b></div>
+    <ul><li>Catálogo</li><li>Planners</li><li>Corporativo</li><li>Precios</li><li class="cta">Cotizar por WhatsApp</li></ul>
+  </nav>
+  <div class="hero">
+    <div>
+      <h2 class="cond">Welcome bags,<br><span>printed</span><br>& delivered.</h2>
+      <p>Bags, boxes and wedding paper, screen-printed by hand in Puerto Morelos and delivered to any resort from Cancún to Tulum. Published trade prices. 12 pieces minimum.</p>
+    </div>
+    <div class="ph"><img src="../../src/assets/tote-print.jpg" alt=""><div class="stamp">Hecho a mano · Puerto Morelos · Q. Roo</div></div>
+  </div>
+  <div class="cat">
+    <div class="item"><span class="num">01</span><h3 class="cond">Printed tote</h3><dl><div><dt>Contents</dt><dd>Tote, card, tag</dd></div><div><dt>Min.</dt><dd>12</dd></div></dl><div class="price">$12</div></div>
+    <div class="item"><span class="num">02 — Most ordered</span><h3 class="cond">Welcome bag</h3><dl><div><dt>Contents</dt><dd>+ water, SPF, electrolytes</dd></div><div><dt>Min.</dt><dd>12</dd></div></dl><div class="price" style="color:var(--red)">$29</div></div>
+    <div class="item"><span class="num">03</span><h3 class="cond">Riviera bag</h3><dl><div><dt>Contents</dt><dd>+ mezcal, vanilla, fan</dd></div><div><dt>Min.</dt><dd>12</dd></div></dl><div class="price">$49</div></div>
+    <div class="item"><span class="num">04</span><h3 class="cond">Welcome box</h3><dl><div><dt>Contents</dt><dd>Rigid box, seal, local goods</dd></div><div><dt>Min.</dt><dd>12</dd></div></dl><div class="price">$62</div></div>
+  </div>
+  <div class="spec">
+    <div><b>Tipografía</b><p style="margin-top:8px;font-size:15px">Archivo Condensed Black para títulos (como cartel de imprenta) + Archivo para texto. Números tabulares en precios.</p></div>
+    <div><b>Paleta</b><div class="sw"><span style="background:#F3EFE6;border:1px solid #161616">Papel</span><span style="background:#161616;color:#fff">Tinta</span><span style="background:#E3432B;color:#fff">Rojo 032</span></div></div>
+  </div>
+</section>
+<p class="why"><b>Por qué:</b> es lo que realmente hacen (imprimen a mano), se ve profesional y directo como una hoja de pedido, y el rojo conecta con Rojo Naranja. Le habla al planner con precios y especificaciones, sin adornos. Riesgo: menos "romántica" para parejas.</p>
+
+<!-- ═══════════════ B ═══════════════ -->
+<div class="label" style="margin-top:72px">B · Papelería de hotel — el Caribe de los años 60</div>
+<section class="board b">
+  <div class="stripe"></div>
+  <nav>
+    <div class="crest"><div class="oval">RM</div><div><strong>Riviera Made</strong><small>Puerto Morelos · Q. Roo</small></div></div>
+    <ul><li>The collection</li><li>For planners</li><li>Corporate</li><li class="cta">Get a quote</li></ul>
+  </nav>
+  <div class="hero">
+    <div>
+      <h2 class="serif">Every guest arrives to <em>a welcome</em>.</h2>
+      <p>Welcome bags and boxes in the manner of the old Caribbean hotels — printed with the couple's names, packed in Puerto Morelos, waiting in the room when your guests check in.</p>
+      <span class="btn">Request planner terms</span>
+    </div>
+    <figure class="card"><div class="ph"><img src="../../src/assets/tote-beach.jpg" alt=""></div><figcaption>Greetings from the Riviera</figcaption><div class="postmark">Puerto Morelos<br>Q. Roo<br>Mexico</div></figure>
+  </div>
+  <div class="tags">
+    <div class="tag"><h3>Printed Tote</h3><p>Tote, itinerary card and luggage tag.</p><div class="p">$12</div></div>
+    <div class="tag"><h3>Welcome Bag</h3><p>Everything a guest reaches for on day one.</p><div class="p">$29</div></div>
+    <div class="tag"><h3>Riviera Bag</h3><p>Mezcal, Papantla vanilla, a palm fan.</p><div class="p">$49</div></div>
+    <div class="tag"><h3>Welcome Box</h3><p>Rigid keepsake box, wax seal, local goods.</p><div class="p">$62</div></div>
+  </div>
+  <div class="spec">
+    <div><b>Tipografía</b><p style="margin-top:8px;font-size:15px">Gloock (serif de cartel, con carácter, poco usada) para títulos + Work Sans para texto. Monograma "RM" en óvalo de etiqueta de equipaje.</p></div>
+    <div><b>Paleta</b><div class="sw"><span style="background:#FBF8F2;border:1px solid #15233F">Bone</span><span style="background:#15233F;color:#fff">Navy</span><span style="background:#EE7457;color:#fff">Coral</span><span style="background:#CFE2DC">Sea glass</span></div></div>
+  </div>
+</section>
+<p class="why"><b>Por qué:</b> se ve "de resort" y da la sensación de lujo que buscan las parejas y los hoteles. Las etiquetas de equipaje y los matasellos son un sistema que se puede imprimir en las bolsas. Riesgo: si se exagera la nostalgia, se vuelve disfraz.</p>
+
+<!-- ═══════════════ C ═══════════════ -->
+<div class="label" style="margin-top:72px">C · Taller — dos hermanas, hecho a mano, sin pose</div>
+<section class="board c">
+  <nav>
+    <div class="wm">riviera made</div>
+    <ul><li>What we make</li><li>How it works</li><li>Planners</li><li class="cta">Message us →</li></ul>
+  </nav>
+  <div class="hero">
+    <div class="txt">
+      <div>
+        <h2>Made by two sisters, twenty minutes from your venue.</h2>
+        <p>Welcome bags and boxes cut, printed and packed by hand in Puerto Morelos — and driven to the resort by the same two people who made them.</p>
+        <span class="btn">Ask for a sample set →</span>
+        <span class="note">Free, printed with your studio's name.</span>
+      </div>
+    </div>
+    <div class="photos"><div class="big"><img src="../../src/assets/studio.jpg" alt=""></div><div><img src="../../src/assets/tote-inks.jpg" alt=""></div><div><img src="../../src/assets/tote-inside.jpg" alt=""></div></div>
+  </div>
+  <div class="steps">
+    <div class="step"><b>01</b><h3>Send the date</h3><p>Names, colours, venue, count.</p></div>
+    <div class="step"><b>02</b><h3>See a drawing</h3><p>Back the same day, free.</p></div>
+    <div class="step"><b>03</b><h3>We make it</h3><p>Count can move until 10 days out.</p></div>
+    <div class="step"><b>04</b><h3>We deliver</h3><p>To the front desk, 3 days ahead.</p></div>
+  </div>
+  <div class="cat">
+    <div class="prod"><h4>Printed Tote</h4><p>Tote, card, luggage tag.</p><div class="p">$12</div></div>
+    <div class="prod"><h4>Welcome Bag</h4><p>Water, SPF, electrolytes, a local snack.</p><div class="p">$29</div></div>
+    <div class="prod"><h4>Riviera Bag</h4><p>Plus mezcal, vanilla, palm fan.</p><div class="p">$49</div></div>
+    <div class="prod"><h4>Welcome Box</h4><p>Rigid box, wax seal, local goods.</p><div class="p">$62</div></div>
+  </div>
+  <div class="spec">
+    <div><b>Tipografía</b><p style="margin-top:8px;font-size:15px">Familjen Grotesk en minúsculas, una sola familia. La "costura" azul punteada es el único adorno: subraya el logo y enmarca productos.</p></div>
+    <div><b>Paleta</b><div class="sw"><span style="background:#ECE5D8;border:1px solid #262421">Manta</span><span style="background:#C7A57B">Kraft</span><span style="background:#262421;color:#fff">Carbón</span><span style="background:#2E5AA6;color:#fff">Hilo</span></div></div>
+  </div>
+</section>
+<p class="why"><b>Por qué:</b> lo único que la competencia no puede copiar son ellas dos. Esta dirección pone las caras, las manos y el proceso al frente, y explica cómo funciona en 4 pasos. Depende al 100% de buenas fotos reales del taller.</p>
+
+<div style="height:80px"></div>
+</body>
+</html>

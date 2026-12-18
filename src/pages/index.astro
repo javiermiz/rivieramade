@@ -1,20 +1,35 @@
 ---
+/**
+ * Home, in the "Taller" direction: the two sisters and their table first,
+ * how it works in four steps, then what we make, why not the cheap tote,
+ * the price, and a planner strip. It speaks to planners first and lets a
+ * couple through on every screen.
+ */
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Shot from '../components/Shot.astro';
-import toteBeach from '../assets/tote-beach.jpg';
-import toteLinen from '../assets/tote-linen.jpg';
 import toteInks from '../assets/tote-inks.jpg';
 import toteInside from '../assets/tote-inside.jpg';
 import totePrint from '../assets/tote-print.jpg';
+import toteLinen from '../assets/tote-linen.jpg';
 import studio from '../assets/studio.jpg';
-import Wave from '../components/Wave.astro';
 import PriceEstimator from '../components/PriceEstimator.astro';
 import Collection from '../components/Collection.astro';
 import Compare from '../components/Compare.astro';
 import StickyCta from '../components/StickyCta.astro';
-import { contact, mailto, whatsapp, deliversTo, lowestPrice, flagship, planner } from '../config';
+import { contact, mailto, whatsapp, whatsappNumber, deliversTo, planner } from '../config';
+
+const plannerWa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  "Hello — I'm a wedding planner at [studio]. I'd like your planner terms and a sample set.",
+)}`;
+
+const steps = [
+  { n: '01', title: 'Send the date', body: 'Names, colours, venue and roughly how many.' },
+  { n: '02', title: 'See a drawing', body: 'Back the same day, free, yours to keep.' },
+  { n: '03', title: 'We make it', body: 'By hand, here. The count can move until ten days out.' },
+  { n: '04', title: 'We deliver', body: 'To the front desk three days ahead, signed for.' },
+];
 
 const care = [
   {
@@ -22,182 +37,128 @@ const care = [
     body: 'Everything ordered from home crosses a border, and the one person who can chase it is in another country. Ours is made twenty minutes from where you will be standing.',
   },
   {
-    title: 'Your count can move',
-    body: 'Cousins book late and someone always drops out. Tell us the final number ten days before the wedding; anything unused comes back to us rather than onto your bill.',
+    title: 'The count can move',
+    body: 'Cousins book late and someone always drops out. Final number ten days before the wedding; anything unused comes back to us rather than onto the bill.',
   },
   {
     title: 'It is waiting when they land',
-    body: 'Delivered to your resort three days ahead, assembled, with a signed receipt. The staff place them in the rooms before your guests arrive, and nothing at all travels in your suitcase.',
+    body: 'Delivered assembled, with a signed receipt. The resort places them in the rooms before the guests arrive, and nothing travels in a suitcase.',
   },
 ];
 
-const deliveryLine = `We deliver to ${deliversTo
-  .slice(0, -1)
-  .join(', ')} and ${deliversTo.at(-1)} — and we do not ship anywhere at all.`;
+const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${deliversTo.at(-1)} — and we do not ship anywhere at all.`;
 ---
 
 <Base>
   <Nav />
 
-  <!-- ── I. Hero ─────────────────────────────────────────────── -->
-  <section class="section hero">
-    <div class="container hero__grid">
+  <!-- ── Hero: the two of them, and the work ─────────────────── -->
+  <section class="hero">
+    <div class="hero__grid">
       <div class="hero__text">
-        <span class="cap rise" style="animation-delay:.05s">Welcome bags · Riviera Maya</span>
-        <h1 class="rise" style="animation-delay:.14s">
-          Something lovely, <i>already</i> in the room.
-        </h1>
-        <p class="hero__lede rise" style="animation-delay:.26s">
-          Welcome bags and boxes printed with your names, filled with what guests
-          need on this coast, and delivered to your resort three days before you
-          marry. Made in Puerto Morelos — nothing crosses a border, and you carry
-          nothing.
+        <span class="cap rise">Welcome bags & boxes · Riviera Maya</span>
+        <h1 class="rise" style="animation-delay:.08s">Made by two sisters, twenty minutes from your venue.</h1>
+        <p class="hero__lede rise" style="animation-delay:.16s">
+          Welcome bags, welcome boxes and wedding paper, cut, printed and packed by
+          hand in Puerto Morelos — and driven to the resort by the same two people
+          who made them.
         </p>
-        <div class="hero__cta rise" style="animation-delay:.36s">
-          <a href={whatsapp} class="btn">Free drawing on WhatsApp</a>
-          <a href={mailto} class="hero__wa">or write to us by email</a>
+        <div class="hero__cta rise" style="animation-delay:.24s">
+          <a class="btn" href={plannerWa}>Ask for a free sample set →</a>
+          <span class="hero__note">For planners — printed with your studio's name.</span>
         </div>
-        <ul class="hero__proof rise" style="animation-delay:.44s">
-          <li>Filled bags from ${Math.min(...flagship.prices)}, delivered</li>
-          <li>Your drawing back the same day</li>
-          <li>Final count up to ten days out</li>
-        </ul>
+        <p class="hero__couples rise" style="animation-delay:.3s">
+          Planning your own wedding? <a href={whatsapp}>Get a free drawing of your bag</a>
+        </p>
       </div>
-      <div class="hero__window rise" style="animation-delay:.2s">
-        <Shot
-          class="arch"
-          src={toteBeach}
-          alt="A cotton welcome tote printed with a couple's names, standing on the sand at sunset"
-          widths={[420, 700, 941]}
-          eager
-        />
+      <div class="hero__photos rise" style="animation-delay:.12s">
+        <div class="hero__big">
+          <Shot src={studio} alt="The two sisters who run Riviera Made, at the work table in Puerto Morelos" widths={[480, 900]} sizes="(min-width: 900px) 30vw, 100vw" eager />
+        </div>
+        <Shot src={toteInks} alt="Two printed welcome totes side by side" widths={[320, 640]} sizes="(min-width: 900px) 20vw, 50vw" eager />
+        <Shot src={toteInside} alt="Looking into an open cotton tote" widths={[320, 640]} sizes="(min-width: 900px) 20vw, 50vw" eager />
       </div>
     </div>
   </section>
 
-  <!-- ── II. What we make ────────────────────────────────────── -->
-  <section id="collection" class="section collection">
-    <div class="container collection__inner">
-      <div class="collection__head reveal">
-        <span class="cap">What we make</span>
-        <h2>Four ways to welcome them.</h2>
+  <!-- ── How it works ─────────────────────────────────────────── -->
+  <section id="how" class="steps" aria-label="How it works">
+    <ol class="steps__row">
+      {
+        steps.map((s) => (
+          <li class="steps__item">
+            <span class="cap steps__n">{s.n}</span>
+            <h2 class="steps__title">{s.title}</h2>
+            <p>{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- ── What we make ─────────────────────────────────────────── -->
+  <section id="collection" class="section">
+    <div class="container stack">
+      <div class="head reveal">
+        <h2>What we make</h2>
         <p>
-          Every one is printed with your names, your date and your colours, packed
-          by hand and delivered assembled. Prices are per piece, delivered to your
-          resort, and ease from twelve up.
+          Every piece is printed with the couple's names, their date and their
+          colours, packed by hand and delivered assembled. Prices are per piece,
+          delivered, and ease from twelve up.
         </p>
       </div>
       <Collection />
     </div>
   </section>
 
-  <!-- ── III. The making ─────────────────────────────────────── -->
-  <section id="bag" class="section bag">
-    <div class="bleed bag__grid">
-      <div class="bag__text reveal">
-        <h2>Printed for your wedding, and no one else's.</h2>
+  <!-- ── The making ───────────────────────────────────────────── -->
+  <section class="section making">
+    <div class="container making__grid">
+      <Shot class="making__shot reveal" src={totePrint} alt="Close up of a hand-printed tote: names, date and town" widths={[480, 900]} sizes="(min-width: 900px) 45vw, 100vw" />
+      <div class="making__text reveal">
+        <h2>Printed for one wedding, and no one else's.</h2>
         <p>
-          Every tote, label, card and seal is drawn for your wedding and printed by
-          hand in one or two inks. You see a drawing before anything is printed, and
-          nothing is printed until you say yes.
+          Every tote, label, card and seal is drawn for that wedding and printed by
+          hand in one or two inks. You see the drawing first, and nothing is
+          printed until you say yes.
         </p>
-        <p>
-          We book a limited number of weddings each week and tell you the same day
-          whether yours is open, so a date is never taken on hope.
-        </p>
-        <ul class="bag__pills">
-          <li class="cap pill">Your names</li>
-          <li class="cap pill">Your date</li>
-          <li class="cap pill">Your colours</li>
-          <li class="cap pill">Assembled &amp; delivered</li>
-        </ul>
-      </div>
-
-      <Shot
-        class="arch bag__shot"
-        src={toteLinen}
-        alt="A printed cotton welcome tote lying on cream linen, its names and date facing up"
-        widths={[440, 900]}
-      />
-    </div>
-
-    <div class="container bag__gallery reveal--stagger">
-      <figure class="bag__plate">
-        <Shot src={toteInks} alt="Two printed totes side by side — one pressed in a single ink, the other with a green sprig beside the names" widths={[352, 704]} sizes="(min-width: 900px) 30vw, 100vw" />
-        <figcaption class="cap">Pressed by hand, in one or two inks</figcaption>
-      </figure>
-      <figure class="bag__plate">
-        <Shot src={toteInside} alt="Looking into the open tote — unlined cotton canvas with reinforced handles" widths={[352, 704]} sizes="(min-width: 900px) 30vw, 100vw" />
-        <figcaption class="cap">Room for the weekend, and for the flight home</figcaption>
-      </figure>
-      <figure class="bag__plate">
-        <Shot src={totePrint} alt="Close up of the printing on the canvas: names, date and town" widths={[352, 704]} quality={58} sizes="(min-width: 900px) 30vw, 100vw" />
-        <figcaption class="cap">Your names, your date, the town</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ── Pull quote ──────────────────────────────────────────── -->
-  <section class="section quote">
-    <div class="container quote__grid">
-      <Shot
-        class="arch quote__shot reveal"
-        src={studio}
-        alt="The two sisters who run Riviera Made, at the work table in the studio in Puerto Morelos"
-        widths={[420, 900]}
-        sizes="(min-width: 900px) 38vw, 100vw"
-      />
-      <div class="quote__inner reveal">
-        <Wave />
-        <h2>Two sisters, <i>twenty minutes</i> from your resort.</h2>
-        <p>
-          Two sisters, one room in Puerto Morelos, twenty minutes from most of the
-          resorts on this coast. Your bags are cut, pressed and packed by the two
-          of us, and driven out by the two of us.
-        </p>
+        <dl class="care">
+          {
+            care.map((c) => (
+              <div class="care__row">
+                <dt>{c.title}</dt>
+                <dd>{c.body}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- ── III. What we take off your hands ────────────────────── -->
-  <section id="care" class="section care">
-    <div class="container">
-      <dl class="care__list">
-        {
-          care.map((item) => (
-            <div class="care__row reveal">
-              <dt><h3>{item.title}</h3></dt>
-              <dd>{item.body}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-
-  <!-- ── Why not the cheap tote ──────────────────────────────── -->
+  <!-- ── Why not the $12 tote ─────────────────────────────────── -->
   <section id="compare" class="section compare">
-    <div class="container compare__inner">
-      <div class="compare__head reveal">
+    <div class="container stack">
+      <div class="head reveal">
         <h2>Why not the $12 tote online?</h2>
         <p>
-          You can, and some couples do. Here is everything the $12 leaves for you to
-          buy, carry and do yourself in your wedding week.
+          You can, and some couples do. Here is everything the $12 leaves for them
+          to buy, carry and do themselves in their wedding week.
         </p>
       </div>
       <Compare />
     </div>
   </section>
 
-  <!-- ── IV. Price ───────────────────────────────────────────── -->
-  <section id="price" class="section price">
+  <!-- ── Price ────────────────────────────────────────────────── -->
+  <section id="price" class="section">
     <div class="container price__grid">
-      <div class="price__text reveal">
-        <h2>Published, so you needn't ask.</h2>
+      <div class="head reveal">
+        <h2>Prices, published.</h2>
         <p>
-          Choose one, say how many, and see the total. The price eases as the order
-          grows, because drawing it and driving it out cost the same for twelve or
-          for sixty. Twelve is where we start, and there is no setup fee.
+          Choose one, say how many, see the total. Drawing it and driving it out
+          cost the same for twelve or for sixty, so the price eases as the order
+          grows. Twelve is where we start, and there is no setup fee.
         </p>
         <p class="price__where">{deliveryLine}</p>
       </div>
@@ -205,63 +166,37 @@ const deliveryLine = `We deliver to ${deliversTo
     </div>
   </section>
 
-  <!-- ── For planners ────────────────────────────────────────── -->
-  <section class="section planners-strip">
-    <div class="container planners-strip__inner reveal">
+  <!-- ── For planners ─────────────────────────────────────────── -->
+  <section class="planners">
+    <div class="container planners__grid">
       <div>
-        <span class="cap">Wedding planners & resort coordinators</span>
-        <h2>Planning someone else's wedding?</h2>
-        <p>
-          Trade prices, {planner.commission}% back on every order you send, and a
-          free sample printed with your studio's name.
-        </p>
+        <span class="cap planners__cap">Wedding planners & resort coordinators</span>
+        <h2>Send us the couples. We send back {planner.commission}%.</h2>
       </div>
-      <a class="btn" href="/planners">See the planner terms</a>
+      <div class="planners__side">
+        <p>
+          {planner.commission}% of every order you refer, or {planner.tradeDiscount}% off at
+          trade to bill your couple yourself — plus a free sample set printed with
+          your studio's name.
+        </p>
+        <a class="btn btn--light" href="/planners">See the planner terms →</a>
+      </div>
     </div>
   </section>
 
-  <!-- ── V. The letter ───────────────────────────────────────── -->
+  <!-- ── Write ────────────────────────────────────────────────── -->
   <section id="write" class="section write">
-    <svg class="write__branch" width="360" height="440" viewBox="0 0 360 440" aria-hidden="true">
-      <g stroke="#c98a4b" stroke-width="1.1" fill="none" stroke-linecap="round">
-        <path d="M186 440 C176 350 168 274 156 210"></path>
-        <path d="M158 232 C124 216 106 184 114 152 C150 158 170 190 166 224"></path>
-        <path d="M170 286 C206 272 226 244 222 214 C188 216 168 248 168 280"></path>
-        <path d="M176 344 C142 330 124 298 132 266 C168 272 186 304 182 338"></path>
-        <path d="M186 392 C222 378 242 350 238 320 C204 322 184 354 184 386"></path>
-      </g>
-    </svg>
-
     <div class="container write__grid">
       <div class="write__text reveal">
-        <h2>Tell us the date. We will draw the bag.</h2>
+        <h2>Tell us the date. We'll draw the bag.</h2>
         <p>
-          You will have a picture of your own bag — your names, your date, your colours
-          — the same day, at no cost, and yours to keep even if you go elsewhere. No
-          form, no call, no sequence of emails afterwards.
+          A picture of the bag — names, date, colours — comes back the same day, at
+          no cost, and it is yours to keep even if you go elsewhere.
         </p>
-        <a href={whatsapp} class="btn btn--light">Send it on WhatsApp</a>
-        <a class="write__mail" href={mailto}>{contact.email}</a>
-        <a class="write__mail" href={whatsapp}>{contact.phoneShown} on WhatsApp</a>
+        <a href={whatsapp} class="btn">Send it on WhatsApp →</a>
+        <a class="write__alt" href={mailto}>or write to {contact.email}</a>
       </div>
-
-      <div class="letter">
-        <div class="letter__head">
-          <span class="cap">Copy this, if it helps</span>
-          <Wave width={34} />
-        </div>
-        <div class="letter__to">
-          <span class="cap">To</span>
-          <span class="letter__addr">{contact.email}</span>
-        </div>
-        <p class="letter__body">
-          Hello — we're marrying at <span class="blank">[venue]</span> on <span class="blank">[date]</span> and would like about <span class="blank">[number]</span> welcome bags. Our colours are <span class="blank">[colours]</span>. Could you send us a drawing?
-        </p>
-        <div class="letter__foot">
-          <span>That is the whole first email.</span>
-          <span class="letter__sign">— the sisters</span>
-        </div>
-      </div>
+      <Shot class="write__shot reveal" src={toteLinen} alt="A printed welcome tote lying on linen" widths={[420, 800]} sizes="(min-width: 900px) 35vw, 100vw" />
     </div>
   </section>
 
@@ -270,305 +205,220 @@ const deliveryLine = `We deliver to ${deliversTo
 </Base>
 
 <style>
-  /* Sections own vertical rhythm; containers own the gutter. Nothing below
-     sets a height, and the breakpoints reassign properties rather than
-     restating rules. */
-
-  /* ── hero ─────────────────────────────────────────────────── */
-  .hero__window :global(.shot) {
-    --well-ratio: 1 / 1;
-  }
-
-  .hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-2xl);
-    align-items: end;
-  }
-  .hero__text {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-lg);
-  }
-  .hero h1 {
-    font-size: clamp(46px, 7.4vw, 112px);
-    max-width: 12ch;
-  }
-  .hero h1 i {
-    color: var(--c-sea);
-  }
-  .hero__lede {
-    font-size: 18.5px;
-    color: var(--c-body);
-    line-height: 1.7;
-  }
-  .hero__cta {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-xs);
-    text-align: center;
-  }
-  .hero__wa {
-    font-size: 16px;
-    color: var(--c-ochre);
-    border-bottom: var(--stroke-hair) solid rgb(201 138 75 / 0.5);
-    padding-bottom: 2px;
-    align-self: center;
-    white-space: nowrap;
-  }
-  .hero__proof {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2xs) var(--sp-md);
-    font-size: 15.5px;
-    color: var(--c-body);
-  }
-  .hero__proof li {
-    position: relative;
-    padding-left: 1.4em;
-  }
-  .hero__proof li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--c-sea);
-  }
-
-  /* ── collection, compare, planners strip ─────────────────── */
-  .collection__inner,
-  .compare__inner {
+  .stack {
     display: flex;
     flex-direction: column;
     gap: var(--sp-xl);
   }
-  .collection__head,
-  .compare__head {
+  .head {
     display: flex;
     flex-direction: column;
     gap: var(--sp-sm);
     max-width: 62ch;
   }
-  .collection h2,
-  .compare h2,
-  .planners-strip h2 {
+  .head h2,
+  .making h2,
+  .write h2 {
     font-size: clamp(36px, 4.6vw, 64px);
   }
-  .collection__head p,
-  .compare__head p,
-  .planners-strip p {
-    font-size: 17.5px;
+  .head p,
+  .making p,
+  .write p {
+    font-size: 18px;
     color: var(--c-body);
-    line-height: 1.75;
-  }
-  .planners-strip__inner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-lg);
-    align-items: flex-start;
-    border-top: var(--stroke-hair) solid var(--c-rule);
-    border-bottom: var(--stroke-hair) solid var(--c-rule);
-    padding-block: var(--sp-xl);
-  }
-  .planners-strip__inner > div {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-xs);
-    max-width: 56ch;
-  }
-  @media (min-width: 900px) {
-    .planners-strip__inner {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-    }
+    line-height: 1.6;
   }
 
-
-  /* ── the bag ──────────────────────────────────────────────── */
-  .bag__grid {
+  /* ── hero ─────────────────────────────────────────────────── */
+  .hero__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-lg);
-    align-items: center;
   }
-  /* Stacked, the copy leads: the hero photograph and this one would otherwise
-     sit against each other with nothing to read in between. The markup is in
-     that order, so it holds without any ordering trick.
-
-     And on a phone this photograph steps aside altogether — the row below
-     already shows the bag three ways, and two image blocks against each other
-     is what made the page feel like scrolling a gallery. The browser still
-     fetches it (24 KB), which is not worth a second markup path. */
-  .bag__grid :global(.bag__shot) {
-    display: none;
-  }
-  /* The arch escapes the gutter on the left on purpose — the page is
-     otherwise too even. It keeps its own ratio, never a height. */
-  .bag__grid :global(.bag__shot) {
-    --well-ratio: 1 / 1;
-    background: var(--c-mist);
-    border-radius: 0 260px 18px 0;
-    margin-right: var(--container-pad);
-  }
-  .bag__text {
+  .hero__text {
     display: flex;
     flex-direction: column;
     gap: var(--sp-md);
-    padding-inline: var(--container-pad);
+    padding: var(--sp-xl) var(--container-pad) var(--sp-2xl);
   }
-  .bag h2 {
-    font-size: clamp(36px, 4.6vw, 68px);
-    max-width: 13ch;
+  .hero h1 {
+    font-size: clamp(42px, 5.2vw, 78px);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    max-width: 15ch;
   }
-  .bag p {
-    font-size: 17.5px;
+  .hero__lede {
+    font-size: 19px;
+    line-height: 1.55;
     color: var(--c-body);
-    line-height: 1.85;
+    max-width: 42ch;
   }
-  .bag__pills {
-    display: flex;
-    gap: var(--sp-2xs);
-    flex-wrap: wrap;
-    margin-top: var(--sp-3xs);
-  }
-
-  /* Three plates, each one no wider than a phone column so the row reads as a
-     set rather than a slideshow. Ratios differ on purpose: an even grid of
-     squares reads like a contact sheet. */
-  .bag__gallery {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 74%;
-    gap: var(--sp-2xs);
-    align-items: end;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    padding-bottom: var(--sp-3xs);
-  }
-  .bag__gallery::-webkit-scrollbar {
-    display: none;
-  }
-  .bag__plate {
-    scroll-snap-align: start;
-  }
-  .bag__plate {
+  .hero__cta {
     display: flex;
     flex-direction: column;
     gap: var(--sp-2xs);
-    margin: 0;
+    margin-top: var(--sp-2xs);
   }
-  .bag__plate :global(.shot) {
-    --well-ratio: 1 / 1;
-    border-radius: 999px 999px 14px 14px;
+  .hero__note {
+    font-size: 14.5px;
+    color: var(--c-quiet);
   }
-  .bag__plate:first-child :global(.shot) {
-    --well-ratio: 8 / 9;
+  .hero__couples {
+    font-size: 16px;
+    color: var(--c-body);
+    border-top: var(--stitch);
+    padding-top: var(--sp-sm);
+    margin-top: var(--sp-xs);
+  }
+  .hero__couples a {
+    font-weight: 600;
+  }
+  .hero__photos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    min-width: 0;
+    gap: 6px;
+    padding: 6px;
+    aspect-ratio: 1 / 1;
+  }
+  .hero__big {
+    grid-row: 1 / 3;
+  }
+  .hero__big {
+    min-height: 0;
+  }
+  .hero__photos :global(.shot) {
+    aspect-ratio: auto;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border-radius: 3px;
+    overflow: hidden;
   }
 
-  /* ── pull quote ───────────────────────────────────────────── */
-  .quote {
+  /* ── steps ────────────────────────────────────────────────── */
+  .steps {
     background: var(--c-sand);
-    width: 100%;
   }
-  .quote__grid {
+  .steps__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: var(--container-max);
+    margin-inline: auto;
+  }
+  .steps__item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--sp-lg) var(--container-pad);
+    border-bottom: 2px dashed rgb(38 36 33 / 0.3);
+  }
+  .steps__item:last-child {
+    border-bottom: 0;
+  }
+  .steps__n {
+    color: var(--c-ink);
+  }
+  .steps__title {
+    font-size: 28px;
+  }
+  .steps__item p {
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--c-ink);
+  }
+
+  /* ── making ───────────────────────────────────────────────── */
+  .making {
+    background: var(--c-shell);
+  }
+  .making__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-xl);
     align-items: center;
   }
-  .quote__inner {
+  .making__grid :global(.making__shot) {
+    border-radius: 4px;
+    overflow: hidden;
+    --well-ratio: 4 / 5;
+  }
+  .making__text {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
     gap: var(--sp-md);
   }
-  .quote__grid :global(.quote__shot) {
-    --well-ratio: 1 / 1;
-    background: var(--c-mist);
+  .care {
+    border-top: var(--stitch);
+    margin-top: var(--sp-xs);
   }
-  .quote h2 {
-    font-size: clamp(32px, 4.2vw, 60px);
-    max-width: 22ch;
-    line-height: 1.12;
-  }
-  .quote p {
-    font-size: 18px;
-    color: #6e7b75;
-    max-width: 52ch;
-  }
-
-  /* ── care ─────────────────────────────────────────────────── */
   .care__row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-2xs);
-    border-top: var(--stroke-hair) solid var(--c-rule);
-    padding-block: var(--sp-lg);
+    padding-block: var(--sp-sm);
+    border-bottom: var(--stitch);
   }
-  .care__row:last-child {
-    border-bottom: var(--stroke-hair) solid var(--c-rule);
-  }
-  .care__row h3 {
-    font-size: clamp(26px, 2.6vw, 34px);
-    line-height: 1.2;
+  .care__row dt {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: -0.02em;
   }
   .care__row dd {
-    font-size: 17.5px;
+    margin: 4px 0 0;
+    font-size: 16px;
+    line-height: 1.55;
     color: var(--c-body);
-    max-width: 62ch;
-    line-height: 1.8;
+    max-width: 58ch;
   }
 
   /* ── price ────────────────────────────────────────────────── */
   .price__grid {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-xl);
+  }
+  .price__where {
+    font-size: 16px !important;
+    color: var(--c-quiet) !important;
+  }
+
+  /* ── planners ─────────────────────────────────────────────── */
+  .planners {
+    background: var(--c-ink);
+    color: var(--c-ink-fg);
+    padding-block: var(--section-py);
+  }
+  .planners__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-lg);
   }
-  .price__text {
+  .planners h2 {
+    color: var(--c-ink-head);
+    font-size: clamp(34px, 4.4vw, 60px);
+    max-width: 16ch;
+    margin-top: var(--sp-xs);
+  }
+  .planners__cap {
+    color: var(--c-ink-faint);
+  }
+  .planners__side {
     display: flex;
     flex-direction: column;
     gap: var(--sp-md);
+    align-items: flex-start;
   }
-  .price h2 {
-    font-size: clamp(34px, 4vw, 58px);
-    max-width: 16ch;
-  }
-  .price p {
-    font-size: 17.5px;
-    color: var(--c-body);
-    line-height: 1.85;
-  }
-  .price__where {
-    color: var(--c-quiet);
+  .planners__side p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--c-ink-fg);
   }
 
-  /* ── the letter ───────────────────────────────────────────── */
-  .write {
-    background: var(--c-ink);
-    color: var(--c-ink-fg);
-    width: 100%;
-    overflow: hidden;
-  }
-  .write__branch {
-    position: absolute;
-    left: -60px;
-    bottom: -40px;
-    opacity: 0.22;
-    display: none;
-  }
+  /* ── write ────────────────────────────────────────────────── */
   .write__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-2xl);
+    gap: var(--sp-xl);
     align-items: center;
-    position: relative;
   }
   .write__text {
     display: flex;
@@ -576,194 +426,72 @@ const deliveryLine = `We deliver to ${deliversTo
     gap: var(--sp-md);
     align-items: flex-start;
   }
-  .write h2 {
-    font-size: clamp(38px, 5.2vw, 74px);
-    color: var(--c-ink-head);
-    max-width: 13ch;
-  }
-  .write p {
-    font-size: 18px;
-    color: var(--c-ink-body);
-    line-height: 1.85;
-  }
-  .write__mail {
-    font-size: 18px;
-    letter-spacing: 0.01em;
-    color: var(--c-ochre);
-    word-break: break-word;
-    border-bottom: var(--stroke-hair) solid rgb(201 138 75 / 0.5);
-    padding-bottom: 3px;
-  }
-
-  .letter {
-    background: var(--c-paper);
-    color: var(--c-ink);
-    padding: var(--sp-lg) var(--sp-md);
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-md);
-  }
-  .letter__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-bottom: var(--stroke-hair) solid var(--c-rule);
-    padding-bottom: var(--sp-sm);
-  }
-  .letter__to {
-    display: flex;
-    gap: var(--sp-xs);
-    align-items: baseline;
-    font-size: 16.5px;
-  }
-  .letter__addr {
-    color: var(--c-sea);
-    word-break: break-word;
-  }
-  .letter__body {
-    font-size: 17.5px;
-    color: #3b4a45;
-    line-height: 1.95;
-    max-width: none;
-  }
-  .blank {
-    border-bottom: var(--stroke-blank) solid var(--c-ochre);
-    padding-bottom: 2px;
-  }
-  .letter__foot {
-    border-top: var(--stroke-hair) solid var(--c-rule);
-    padding-top: var(--sp-sm);
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-3xs);
+  .write__alt {
     font-size: 16px;
-    color: var(--c-quiet);
   }
-  .letter__sign {
-    font-family: var(--f-display);
-    font-style: italic;
-    font-size: 23px;
-    color: var(--c-sea);
+  .write__grid :global(.write__shot) {
+    border-radius: 4px;
+    overflow: hidden;
   }
-
-  /* ── from here the layout has room: two columns, and a few
-        properties reassigned. No rule is restated. ──────────── */
 
   @media (min-width: 700px) {
     .hero__cta {
       flex-direction: row;
       align-items: center;
-      gap: var(--sp-lg);
-      text-align: left;
+      gap: var(--sp-md);
     }
-    .letter {
-      padding: var(--sp-2xl) var(--sp-3xl);
+    .steps__row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .letter__foot {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: center;
+    .steps__item {
+      border-bottom: 0;
+      border-right: 2px dashed rgb(38 36 33 / 0.3);
     }
   }
 
   @media (min-width: 900px) {
     .hero__grid {
-      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
-      gap: var(--sp-3xl);
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      max-width: var(--container-max);
+      margin-inline: auto;
+      min-height: min(78vh, 760px);
     }
-    .hero__window :global(.shot) {
-      --well-ratio: var(--ratio-window);
+    .hero__text {
+      justify-content: center;
+      padding: var(--sp-2xl) var(--sp-2xl) var(--sp-2xl) var(--container-pad);
     }
-    /* With room for two columns the photograph comes back, on the left. */
-    .bag__grid :global(.bag__shot) {
-      display: flex;
+    .hero__photos {
+      aspect-ratio: auto;
     }
-    .bag__text {
-      order: 2;
+    .steps__row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-    .hero__lede {
-      font-size: 21px;
+    .steps__item {
+      padding: var(--sp-lg);
     }
-    .quote__grid {
-      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
-      gap: var(--sp-3xl);
+    .steps__item:first-child {
+      padding-left: var(--container-pad);
     }
-    .quote__inner {
-      align-items: flex-start;
-      text-align: left;
+    .steps__item:last-child {
+      border-right: 0;
     }
-    .bag__grid {
-      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-      gap: var(--sp-3xl);
-      align-items: center;
-    }
-    .bag__grid :global(.bag__shot) {
-      --well-ratio: 1 / 1;
-      border-radius: 0 999px 18px 0;
-      margin-right: 0;
-    }
-    .bag__text {
-      padding-left: 0;
-    }
-    .bag p,
-    .care__row dd,
-    .price p {
-      font-size: 19px;
-    }
-    .bag__gallery {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--sp-lg);
-      overflow-x: visible;
-      padding-bottom: 0;
-    }
-    .care__row {
-      grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
-      gap: var(--sp-3xl);
-      padding-block: var(--sp-xl);
-    }
-    .write__grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    .making__grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       gap: var(--sp-3xl);
     }
     .price__grid {
-      gap: var(--sp-xl);
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--sp-3xl);
+      align-items: start;
     }
-    .price__text {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: var(--sp-3xl);
+    .planners__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--sp-3xl);
       align-items: end;
     }
-    .price__where {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      align-self: end;
-    }
-      .write__branch {
-      display: block;
-    }
-    .write p {
-      font-size: 20px;
-    }
-    .write__mail {
-      font-size: 20px;
-    }
-    .letter {
-      box-shadow: 0 24px 60px rgb(0 0 0 / 0.22);
-    }
-    .letter__body {
-      font-size: 19px;
-      line-height: 2.05;
-    }
-  }
-
-  @media (min-width: 1280px) {
     .write__grid {
-      gap: var(--sp-4xl);
-    }
-    .bag__grid {
-      gap: var(--sp-4xl);
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--sp-3xl);
     }
   }
 </style>

@@ -79,13 +79,14 @@ const { withExtras = true, local = true } = Astro.props;
     flex-direction: column;
     gap: var(--sp-xs);
     padding: var(--sp-lg) var(--sp-md);
-    background: var(--c-paper);
-    border: var(--stroke-hair) solid var(--c-rule);
+    background: var(--c-shell);
+    border: var(--stitch);
+    border-radius: 6px;
   }
 
   .col__card.is-featured {
-    border-color: var(--c-sea);
-    box-shadow: 0 0 0 1px var(--c-sea);
+    border: 2px dashed var(--c-sea);
+    background: #fff;
   }
 
   .col__badge {
@@ -99,7 +100,7 @@ const { withExtras = true, local = true } = Astro.props;
   }
 
   .col__name {
-    font-size: clamp(26px, 2.4vw, 32px);
+    font-size: clamp(24px, 2.2vw, 30px);
   }
 
   .col__pitch {
@@ -129,10 +130,9 @@ const { withExtras = true, local = true } = Astro.props;
     content: '';
     position: absolute;
     left: 0;
-    top: 0.65em;
-    width: 0.55em;
-    height: var(--stroke-hair);
-    background: var(--c-ochre);
+    top: 0.68em;
+    width: 0.6em;
+    border-top: 2px dashed var(--c-sea);
   }
 
   .col__foot {
@@ -141,7 +141,7 @@ const { withExtras = true, local = true } = Astro.props;
     justify-content: space-between;
     gap: var(--sp-xs);
     flex-wrap: wrap;
-    border-top: var(--stroke-hair) solid var(--c-rule);
+    border-top: var(--stitch);
     padding-top: var(--sp-sm);
     margin-top: var(--sp-xs);
   }
@@ -154,9 +154,11 @@ const { withExtras = true, local = true } = Astro.props;
 
   .col__price {
     font-family: var(--f-display);
+    font-weight: 700;
     font-size: 40px;
     line-height: 1;
-    color: var(--c-sea);
+    letter-spacing: -0.03em;
+    color: var(--c-ink);
   }
 
   .col__per {
@@ -205,7 +207,9 @@ const { withExtras = true, local = true } = Astro.props;
 
   .col__x-name {
     font-family: var(--f-display);
-    font-size: 21px;
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: -0.02em;
   }
 
   .col__x-note {

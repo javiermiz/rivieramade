@@ -1,47 +1,98 @@
 ---
-import { deliversTo, contact, instagramUrl } from '../config';
+import { deliversTo, contact, instagramUrl, whatsapp, site } from '../config';
+import Logo from './Logo.astro';
 ---
-<footer class="section foot">
-  <div class="container foot__bar">
-    <span class="foot__word">riviera made</span>
-    <span class="cap foot__area">{deliversTo.join(' · ')}</span>
-    <a class="cap foot__mail" href={`mailto:${contact.email}`}>{contact.email}</a>
-    <a class="cap foot__social" href={instagramUrl} rel="me">@{contact.instagram}</a>
-    <a class="cap foot__mail" href={`tel:${contact.phone}`}>{contact.phoneShown}</a>
-    <a class="cap foot__trade" href="/faq">Questions</a>
-    <a class="cap foot__trade" href="/venues">Venues</a>
-    <a class="cap foot__trade" href="/planners">For wedding planners</a>
-    <a class="cap foot__trade" href="/corporate">Corporate gifts</a>
-    <a class="cap foot__fine" href="/terms">Terms</a>
-    <a class="cap foot__fine" href="/privacy">Privacy</a>
+<footer class="foot">
+  <div class="container foot__grid">
+    <div class="foot__brand">
+      <Logo light size={28} />
+      <p>Welcome bags, boxes and wedding paper, made by two sisters in {site.town}.</p>
+      <p class="foot__area">We drive to {deliversTo.join(' · ')}.</p>
+    </div>
+
+    <div class="foot__col">
+      <span class="foot__head">Talk to us</span>
+      <a href={whatsapp}>WhatsApp {contact.phoneShown}</a>
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a href={instagramUrl} rel="me">@{contact.instagram}</a>
+    </div>
+
+    <div class="foot__col">
+      <span class="foot__head">For the trade</span>
+      <a href="/planners">Wedding planners</a>
+      <a href="/corporate">Corporate gifts</a>
+      <a href="/venues">Venues we deliver to</a>
+    </div>
+
+    <div class="foot__col">
+      <span class="foot__head">The fine print</span>
+      <a href="/faq">Questions</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+    </div>
   </div>
 </footer>
 
 <style>
-  .foot { padding-block: var(--sp-2xl); }
-  .foot__bar {
+  .foot {
+    background: var(--c-ink);
+    color: var(--c-ink-fg);
+    padding-block: var(--sp-3xl) var(--sp-2xl);
+  }
+  .foot__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-xl);
+  }
+  .foot__brand {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--sp-2xs);
+    gap: var(--sp-sm);
   }
-  .foot__word {
-    font-size: 15px;
-    letter-spacing: 0.18em;
+  .foot__brand p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--c-ink-fg);
+    max-width: 36ch;
+  }
+  .foot__area {
+    color: var(--c-ink-faint) !important;
+    font-size: 14.5px !important;
+  }
+  .foot__col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .foot__head {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    white-space: nowrap;
+    color: var(--c-ink-faint);
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    border-bottom: 2px dashed rgb(233 226 212 / 0.25);
   }
-  .foot__mail { color: var(--c-ochre); }
-  .foot__social { color: var(--c-ochre); }
-  .foot__trade { color: var(--c-quiet); }
-  .foot__fine { color: var(--c-faint); }
+  .foot__col a {
+    color: var(--c-ink-head);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .foot__col a:hover {
+    color: var(--c-sand);
+  }
 
-  @media (min-width: 980px) {
-    .foot__bar {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--sp-3xl);
+  @media (min-width: 700px) {
+    .foot__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .foot__grid {
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+      gap: var(--sp-2xl);
     }
   }
 </style>
