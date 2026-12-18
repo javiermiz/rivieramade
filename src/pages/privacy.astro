@@ -7,7 +7,7 @@
  * It is written in English because the person reading it is the couple, and in
  * short sentences because the point is that they understand it. It is short
  * because the site genuinely does very little: no forms, no accounts, no
- * analytics, no cookies, no advertising pixels. If any of that changes, this
+ * cookies, no advertising pixels; visits are counted cookielessly. If any of that changes, this
  * page changes first.
  *
  * The bracketed line is the one thing that cannot be written from here.
@@ -29,7 +29,7 @@ const sections = [
   {
     h: 'What this website collects on its own',
     p: [
-      'Nothing. There is no contact form, no account to create, no shopping cart, no newsletter, no analytics and no advertising pixel. The site sets no cookies. Fonts and images are served from this domain rather than from somebody else’s, so loading the page does not report you to a third party.',
+      'Nothing. There is no contact form, no account to create, no shopping cart, no newsletter and no advertising pixel. The site sets no cookies. We count visits with our host’s own cookieless analytics (Vercel Web Analytics), which tells us how many people looked at which page and never who they are. Fonts and images are served from this domain rather than from somebody else’s, so loading the page does not report you to a third party.',
       'Our hosting provider keeps ordinary server logs, which include IP addresses, for security and for keeping the site up. We do not read them to identify anyone.',
     ],
   },
@@ -76,7 +76,7 @@ const sections = [
 
 <Base
   title={`Privacy | ${site.name}`}
-  description="What Riviera Made collects, what it does not, and what happens to what you send us. No forms, no cookies, no analytics, nothing sold to anyone."
+  description="What Riviera Made collects, what it does not, and what happens to what you send us. No forms, no cookies, nothing sold to anyone."
   path="/privacy"
   schemaNodes={[
     {
