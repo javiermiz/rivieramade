@@ -136,7 +136,7 @@ export const products: Product[] = [
     pitch: 'The Welcome Bag, plus a taste of Quintana Roo.',
     contents: [
       'Everything in The Welcome Bag',
-      'Miniature mezcal with your label',
+      'Yucatán honey with your label',
       'Papantla vanilla',
       'Palm fan with your names',
       'Morning-after kit',
@@ -153,7 +153,7 @@ export const products: Product[] = [
     contents: [
       'Rigid box, tissue and a wax seal in your colours',
       'Pressed welcome card',
-      'Miniature mezcal and Papantla vanilla',
+      'Yucatán honey and Papantla vanilla',
       'Local coffee and Mexican chocolate',
       'Palm fan and sunglasses',
       'Morning-after kit',
@@ -172,7 +172,7 @@ export const extras = [
   { name: 'Welcome sign or seating chart', note: 'Printed, ready to stand on an easel', from: 140, per: 'piece' },
   { name: 'Wedding party boxes', note: 'For the bridesmaids and groomsmen, one by one', from: 75, per: 'box' },
   { name: 'Morning-after kit', note: 'A small pouch for the day after the party', from: 9, per: 'kit' },
-  { name: 'Going-home favour', note: 'Mezcal or vanilla miniature with your label', from: 9, per: 'guest' },
+  { name: 'Going-home favour', note: 'Honey or vanilla miniature with your label', from: 9, per: 'guest' },
 ];
 
 export const flagship = products.find((p) => p.id === 'bag')!;
@@ -272,7 +272,7 @@ export const corporate = [
   {
     name: 'The Closing Gift',
     pitch: 'For developers and agents, one box at a time.',
-    contents: ['Rigid box with your logo', 'Miniature mezcal and Papantla vanilla', 'Local coffee', 'Card in your words'],
+    contents: ['Rigid box with your logo', 'Yucatán honey and Papantla vanilla', 'Local coffee', 'Card in your words'],
     from: 55,
   },
 ];

@@ -19,7 +19,7 @@ de archivo en `src/assets/` (no hay que tocar código):
 | `tote-print.jpg` | Close-up de la impresión |
 
 Además, para el catálogo y para Instagram: la Welcome Box abierta (papel de
-seda, sello, productos), la Riviera Bag con mezcal y vainilla, abanicos y
+seda, sello, productos), la Riviera Bag con miel y vainilla, abanicos y
 papelería. Los nombres en las muestras: los de ustedes o "Your names here".
 
 ### 2. Vercel Web Analytics

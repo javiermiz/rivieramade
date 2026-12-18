@@ -37,7 +37,7 @@ vean como una colección:
 1. **Printed Tote**: tote extendida, tarjeta y luggage tag a un lado.
 2. **Welcome Bag**: tote con el contenido sacado y acomodado en fila (agua,
    bloqueador, repelente, electrolitos, snack, tarjeta, tag).
-3. **Riviera Bag**: lo mismo, más mezcal, vainilla, abanico y kit de cruda.
+3. **Riviera Bag**: lo mismo, más miel, vainilla, abanico y kit de cruda.
 4. **Welcome Box**: caja abierta con el papel de seda doblado y el sello de cera
    visible; otra foto de la caja cerrada.
 
