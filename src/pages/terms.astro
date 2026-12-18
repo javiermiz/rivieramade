@@ -13,7 +13,7 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { site, contact, pricing, deliversTo, origin } from '../config';
+import { site, contact, pricing, deliversTo, origin, planner } from '../config';
 
 const updated = 'September 2026';
 const low = Math.min(...pricing.map((t) => t.price));
@@ -62,6 +62,15 @@ const sections = [
       'Half when you approve the drawing, which holds your week. The balance when we hand the bags over.',
       'The deposit is paid by card through a payment link we send you. The balance can be paid by card, by transfer, or in cash on delivery.',
       'The deposit is what reserves production time we then turn other couples away from.',
+    ],
+  },
+  {
+    h: 'If a wedding planner brings you to us',
+    p: [
+      `A planner can work with us in one of two ways, chosen when they introduce the couple, and only one per wedding. Refer: the couple orders and pays us at the published prices, and we pay the planner ${planner.commission}% of the order. Resell: the planner buys at ${planner.tradeDiscount}% off, becomes our client, and sets their own price to the couple.`,
+      'A referral counts only when the planner introduces the couple to us in writing — their names and wedding date, by WhatsApp or email — before the couple contacts us. If two people introduce the same couple, the first message wins.',
+      'Commission is paid only to a planner or studio registered with us, never to the couple or their family, and only after the couple has paid the balance and the order is delivered. A cancelled or refunded order earns no commission.',
+      'The resale price is for working planners and venues we can check: a business Instagram or website with real weddings, or an RFC. A planner buying at that price pays half to hold the date and the rest before the order leaves the workshop.',
     ],
   },
   {

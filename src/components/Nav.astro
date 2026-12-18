@@ -18,7 +18,59 @@ import Logo from './Logo.astro';
   </div>
 </header>
 
+<script>
+  // Sticky header that hides on the way down and comes back on the way up.
+  // It stays in the page flow, so showing it never pushes the content.
+  const nav = document.querySelector<HTMLElement>('.nav');
+  if (nav) {
+    let last = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      const past = y > nav.offsetHeight;
+      if (Math.abs(y - last) > 4) {
+        nav.classList.toggle('is-hidden', past && y > last);
+        last = y;
+      }
+      nav.classList.toggle('is-stuck', y > 2);
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+  }
+</script>
+
 <style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background-color: var(--c-paper);
+    background-image: var(--grain);
+    transition:
+      transform 0.35s var(--ease-out),
+      box-shadow 0.35s var(--ease-out);
+  }
+  .nav.is-stuck {
+    box-shadow: 0 1px 0 var(--c-rule), 0 10px 24px -18px rgb(38 36 33 / 0.35);
+  }
+  /* keyboard users never tab into a hidden bar */
+  .nav.is-hidden:not(:focus-within) {
+    transform: translateY(-100%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav {
+      transition: none;
+    }
+  }
   .nav__bar {
     display: flex;
     align-items: center;

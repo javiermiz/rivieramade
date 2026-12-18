@@ -129,7 +129,8 @@ body {
   font-size: 17px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would make body a scroll box and break the sticky nav */
+  overflow-x: clip;
 }
 
 @media (min-width: 900px) {

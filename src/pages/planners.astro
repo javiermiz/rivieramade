@@ -33,8 +33,15 @@ const priceLine = products
 
 const terms = [
   ['Price', `${priceLine} — USD each, delivery included`],
-  ['Referral', `${planner.commission}% of every order you send us, paid when the balance is paid`],
-  ['Trade price', `Or buy at ${planner.tradeDiscount}% off and bill your couple yourself — your name on the invoice, not ours`],
+  ['Refer', `Your couple orders and pays us at the prices above; we send you ${planner.commission}% of the order`],
+  ['Resell', `You buy at ${planner.tradeDiscount}% off, put it in your package at your own price and bill your couple yourself`],
+  ['One per wedding', 'You choose refer or resell when you introduce the couple — not both'],
+  ['Introductions', 'Commission counts when you introduce the couple to us in writing (WhatsApp or email, their names and date) before they write to us. The first introduction wins'],
+  ['Who is paid', 'Only the planner or studio registered with us — never the couple or their family'],
+  ['When it is paid', 'Once the couple has paid the balance and the order is delivered. A refunded or cancelled order earns no commission'],
+  ['Trade is for', 'Working planners and venues we can check — a business Instagram or website with real weddings, or an RFC'],
+  ['Trade payment', 'You are our client: half to hold the date, the rest before the order leaves the workshop'],
+  ['Sample set', 'One per studio, for checked planners, delivered by hand'],
   ['Minimum', 'Twelve pieces'],
   ['Lead time', 'Four to six weeks comfortably · ten days is possible, ask first'],
   ['Count due', 'Ten days before the wedding · leftovers collected, never billed'],
@@ -44,6 +51,16 @@ const terms = [
   ['Delivery', `${deliversTo.join(', ')} — and nowhere else`],
   ['Language', 'English or Spanish — hablamos español'],
 ];
+
+// The worked example under "Two ways": 50 of our pick, at its 50+ price.
+const exProduct = products.find((p) => p.badge) ?? products[0];
+const exTotal = 50 * exProduct.prices[exProduct.prices.length - 1];
+const ex = {
+  count: 50,
+  product: exProduct,
+  refer: Math.round((exTotal * planner.commission) / 100),
+  trade: Math.round(exTotal * (1 - planner.tradeDiscount / 100)),
+};
 
 const plannerWa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   "Hello — I'm a wedding planner at [studio]. I'd like your planner terms and a sample set.",
@@ -114,10 +131,18 @@ Thank you,
     <div class="container collection__inner">
       <div class="collection__head">
         <h2>What you can offer your couples</h2>
+        <p><strong>Two ways to work with us.</strong></p>
         <p>
-          Retail prices, delivered. At trade you pay {planner.tradeDiscount}% less and
-          set your own price; on referral your couple pays these and you receive{' '}
-          {planner.commission}%.
+          <strong>Refer</strong> — your couple orders and pays us at these prices; we
+          send you {planner.commission}% of the order.
+        </p>
+        <p>
+          <strong>Resell</strong> — buy at {planner.tradeDiscount}% off and put it in
+          your package at your own price.
+        </p>
+        <p class="collection__example">
+          Example, {ex.count} {ex.product.plural}: refer and you earn ${ex.refer.toLocaleString('en-US')} ·
+          resell and you pay ${ex.trade.toLocaleString('en-US')}, then charge what you like.
         </p>
       </div>
       <Collection local={false} />
@@ -213,6 +238,15 @@ Thank you,
     font-size: 17.5px;
     color: var(--c-body);
     line-height: 1.75;
+  }
+  .collection__head strong {
+    color: var(--c-ink);
+    font-weight: 600;
+  }
+  .collection__head .collection__example {
+    border-left: var(--stitch);
+    padding-left: 16px;
+    color: var(--c-ink);
   }
 
   /* ── hero ─────────────────────────────────────────────────── */
