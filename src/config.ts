@@ -32,7 +32,7 @@ export function whatsappFor(count?: number, productName?: string) {
   const bags = count ? `${count}` : '[number]';
   const what = productName ?? 'welcome bags';
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    `Hello — we're marrying at [venue] on [date] and would like about ${bags} ${what}. Could you send us a drawing?`,
+    `Hello — we're marrying at [venue] on [date] and would like about ${bags} ${what}. Could you send us a design?`,
   )}`;
 }
 
@@ -48,7 +48,7 @@ export const site = {
   town: 'Puerto Morelos, Quintana Roo',
   title: 'Wedding Welcome Bags · Cancún & Riviera Maya | Riviera Made',
   description:
-    'Handmade wedding welcome bags for Cancún, Puerto Morelos, Playa del Carmen and Tulum. Filled bags from $29 and rigid welcome boxes, delivered to your resort, twelve up, and nothing through customs. See a drawing of yours the same day.',
+    'Handmade wedding welcome bags for Cancún, Puerto Morelos, Playa del Carmen and Tulum. Filled bags from $29 and rigid welcome boxes, delivered to your resort, twelve up, and nothing through customs. See your design the same day.',
 };
 
 /**
@@ -228,7 +228,7 @@ export const draft = {
 We're marrying at [venue] on [date] and would like about ${bags} ${what}.
 Our colours are [colours].${askCapacity}
 
-Could you send us a drawing?
+Could you send us a design?
 
 Thank you,
 [names]`;

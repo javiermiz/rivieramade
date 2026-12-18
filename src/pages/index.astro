@@ -26,13 +26,13 @@ const plannerWa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 
 import Concept from '../components/Concept.astro';
 import step1 from '../assets/step-1.jpg';
-import step2 from '../assets/step-2.jpg';
+import step2 from '../assets/step-2-design.jpg';
 import step3 from '../assets/step-3-vinyl.jpg';
 import step4 from '../assets/step-4.jpg';
 const stepImages = [step1, step2, step3, step4];
 const steps = [
   { n: '01', title: 'Send the date', body: 'Names, colours, venue and roughly how many.' },
-  { n: '02', title: 'See a drawing', body: 'Back the same day, free, yours to keep.' },
+  { n: '02', title: 'See your design', body: 'Back the same day, free, yours to keep.' },
   { n: '03', title: 'We make it', body: 'By hand, here. The count can move until ten days out.' },
   { n: '04', title: 'We deliver', body: 'To the front desk three days ahead, signed for.' },
 ];
@@ -74,7 +74,7 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
           <span class="hero__note">For planners — printed with your studio's name.</span>
         </div>
         <p class="hero__couples rise" style="animation-delay:.3s">
-          Planning your own wedding? <a class="tap" href={whatsapp}>Get a free drawing of your bag →</a>
+          Planning your own wedding? <a class="tap" href={whatsapp}>Get a free design of your bag →</a>
         </p>
       </div>
       <div class="hero__photos rise" style="animation-delay:.12s">
@@ -138,9 +138,9 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
       <div class="making__text reveal">
         <h2>Printed for one wedding, and no one else's.</h2>
         <p>
-          Every tote, label, card and seal is drawn for that wedding and printed by
-          hand in one or two inks. You see the drawing first, and nothing is
-          printed until you say yes.
+          Every tote, label, card and seal is designed for that wedding, then cut and
+          pressed by hand in one or two colours. You see the design first, and
+          nothing is made until you say yes.
         </p>
         <dl class="care">
           {
@@ -176,7 +176,7 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
       <div class="head reveal">
         <h2>Prices, published.</h2>
         <p>
-          Choose one, say how many, see the total. Drawing it and driving it out
+          Choose one, say how many, see the total. Designing it and driving it out
           cost the same for twelve or for sixty, so the price eases as the order
           grows. Twelve is where we start, and there is no setup fee.
         </p>
@@ -208,7 +208,7 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
   <section id="write" class="section write">
     <div class="container write__grid">
       <div class="write__text reveal">
-        <h2>Tell us the date. We'll draw the bag.</h2>
+        <h2>Tell us the date. We'll design the bag.</h2>
         <p>
           A picture of the bag — names, date, colours — comes back the same day, at
           no cost, and it is yours to keep even if you go elsewhere.
