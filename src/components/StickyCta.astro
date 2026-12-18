@@ -6,7 +6,7 @@
 import { whatsapp } from '../config';
 ---
 
-<a class="sticky-cta" href={whatsapp} data-sticky-cta>Free drawing on WhatsApp</a>
+<a class="sticky-cta" href={whatsapp} data-sticky-cta>Get a free drawing on WhatsApp →</a>
 
 <script>
   // Out of the way wherever the page already shows its own button.
@@ -32,12 +32,11 @@ import { whatsapp } from '../config';
     display: block;
     text-align: center;
     padding: 16px;
-    border-radius: 999px;
-    background: var(--c-sea);
-    color: var(--c-paper);
-    font-size: 15px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    border-radius: 4px;
+    background: var(--c-ink);
+    color: var(--c-ink-head);
+    font-weight: 600;
+    font-size: 16px;
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
     transform: translateY(160%);
     transition: transform 0.3s var(--ease-out);

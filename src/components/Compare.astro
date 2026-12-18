@@ -30,8 +30,8 @@ const rows = [
         rows.map(([step, diy, us]) => (
           <tr>
             <th scope="row">{step}</th>
-            <td>{diy}</td>
-            <td class="cmp__us">{us}</td>
+            <td data-label="The $12 tote">{diy}</td>
+            <td class="cmp__us" data-label={flagship.name}>{us}</td>
           </tr>
         ))
       }
@@ -39,21 +39,16 @@ const rows = [
     <tfoot>
       <tr>
         <th scope="row">What it really costs</th>
-        <td>$20–30 a bag, and your week</td>
-        <td class="cmp__us">One price, nothing to carry</td>
+        <td data-label="The $12 tote">$20–30 a bag, and your week</td>
+        <td class="cmp__us" data-label={flagship.name}>One price, nothing to carry</td>
       </tr>
     </tfoot>
   </table>
 </div>
 
 <style>
-  .cmp {
-    overflow-x: auto;
-  }
-
   .cmp__table {
     width: 100%;
-    min-width: 560px;
     border-collapse: collapse;
     font-size: 15.5px;
   }
@@ -95,6 +90,48 @@ const rows = [
     border-bottom: 0;
     font-size: 17px;
     padding-top: var(--sp-sm);
+  }
+
+  /* On a phone each row becomes a small card: the step, then the two
+     answers labelled, so nothing scrolls sideways. */
+  @media (max-width: 699px) {
+    .cmp__table thead {
+      display: none;
+    }
+    .cmp__table,
+    .cmp__table tbody,
+    .cmp__table tfoot,
+    .cmp__table tr,
+    .cmp__table th,
+    .cmp__table td {
+      display: block;
+      width: auto !important;
+    }
+    .cmp__table tr {
+      border-bottom: var(--stitch);
+      padding-block: var(--sp-sm);
+    }
+    .cmp__table th,
+    .cmp__table td {
+      border: 0;
+      padding: 2px 0;
+    }
+    .cmp__table tbody th,
+    .cmp__table tfoot th {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .cmp__table td::before {
+      content: attr(data-label) ': ';
+      font-weight: 600;
+      color: var(--c-quiet);
+    }
+    .cmp__us {
+      background: none;
+    }
+    .cmp__table td.cmp__us::before {
+      color: var(--c-sea);
+    }
   }
 
   .sr {

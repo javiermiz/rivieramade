@@ -18,6 +18,7 @@ const initialPrice = flagship.prices[initialBand];
 const initialTotal = initial * initialPrice;
 ---
 
+<div class="est-wrap">
 <div class="est" data-est>
   <div class="est__controls">
     <fieldset class="est__pick">
@@ -82,7 +83,7 @@ const initialTotal = initial * initialPrice;
     </ul>
 
     <p class="est__hint">
-      Most couples order one bag per room — roughly half the guest list.
+      Plan on one per room — roughly half the guest list.
     </p>
   </div>
 
@@ -123,6 +124,7 @@ const initialTotal = initial * initialPrice;
       }
     </tbody>
   </table>
+</div>
 </div>
 
 <script>
@@ -224,6 +226,11 @@ const initialTotal = initial * initialPrice;
 </script>
 
 <style>
+  /* Sized by its own width, not the screen's: the card sits in columns of
+     different widths on different pages. */
+  .est-wrap {
+    container-type: inline-size;
+  }
   .est {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -359,6 +366,8 @@ const initialTotal = initial * initialPrice;
 
   .est__cta {
     width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .est__mail {
@@ -381,7 +390,7 @@ const initialTotal = initial * initialPrice;
 
   .est__options {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
     gap: var(--sp-3xs);
   }
 
@@ -476,7 +485,7 @@ const initialTotal = initial * initialPrice;
     vertical-align: middle;
   }
 
-  @media (min-width: 700px) {
+  @container (min-width: 520px) {
     .est {
       padding: var(--sp-xl) var(--sp-lg);
       gap: var(--sp-lg);
@@ -489,14 +498,13 @@ const initialTotal = initial * initialPrice;
       font-size: 68px;
     }
     .est__cta {
-      width: auto;
-      align-self: flex-start;
+      width: 100%;
     }
   }
 
   /* Wide enough to split: what you choose on the left, what it costs on the
      right, and the bands underneath spanning both. */
-  @media (min-width: 900px) {
+  @container (min-width: 760px) {
     .est {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       column-gap: var(--sp-3xl);

@@ -128,7 +128,7 @@ export const products: Product[] = [
     unit: 'bag',
     units: 'bags',
     plural: 'welcome bags',
-    badge: 'Most ordered',
+    badge: 'Our pick',
   },
   {
     id: 'riviera',
