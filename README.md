@@ -22,7 +22,10 @@ Everything that changes without touching the design lives in
   Every button on the page points at it.
 - `contact.whatsapp` / `contact.instagram` — empty for now, unused until there is
   a second contact route.
-- `pricing` — $31 / $26 / $23 per bag. Change here, the page follows.
+- `products`, `extras`, `corporate` — the catalogue and its prices (placeholders
+  until costed in `docs/costos.csv`). `planner` holds the 10% referral and 15%
+  trade terms. Change here, every page follows.
+- The sales plan that the site cannot do by itself is in `docs/plan-de-venta.md`.
 - `deliversTo` — the delivery area, also printed into the page copy.
 
 ## The photographs
