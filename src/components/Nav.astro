@@ -32,7 +32,7 @@ import Logo from './Logo.astro';
         nav.classList.toggle('is-hidden', past && y > last);
         last = y;
       }
-      nav.classList.toggle('is-stuck', y > 2);
+      nav.classList.toggle('is-stuck', y > 24);
       ticking = false;
     };
     window.addEventListener(
@@ -53,13 +53,15 @@ import Logo from './Logo.astro';
     position: sticky;
     top: 0;
     z-index: 60;
-    background-color: var(--c-paper);
-    background-image: var(--grain);
+    background-color: transparent;
     transition:
       transform 0.35s var(--ease-out),
+      background-color 0.35s var(--ease-out),
       box-shadow 0.35s var(--ease-out);
   }
   .nav.is-stuck {
+    background-color: var(--c-paper);
+    background-image: var(--grain);
     box-shadow: 0 1px 0 var(--c-rule), 0 10px 24px -18px rgb(38 36 33 / 0.35);
   }
   /* keyboard users never tab into a hidden bar */
