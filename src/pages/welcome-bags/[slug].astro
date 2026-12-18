@@ -253,9 +253,12 @@ const schemaNodes = [
     font-size: clamp(30px, 3.4vw, 42px);
     line-height: 1.1;
   }
+  .facts :global(.cap) {
+    color: var(--c-ink);
+  }
   .facts__cell p {
     font-size: 16.5px;
-    color: var(--c-quiet);
+    color: var(--c-ink);
     line-height: 1.6;
     max-width: 34ch;
   }
@@ -269,7 +272,7 @@ const schemaNodes = [
   .facts__hedge {
     margin-top: var(--sp-md);
     font-size: 15px;
-    color: var(--c-faint);
+    color: var(--c-body);
     line-height: 1.65;
     max-width: 56ch;
   }
@@ -342,8 +345,9 @@ const schemaNodes = [
     line-height: 1.7;
   }
   .ask__mail {
-    color: var(--c-ochre);
+    color: var(--c-ink-head);
     font-size: 17px;
+    border-bottom: 2px dashed rgb(233 226 212 / 0.4);
   }
 
   @media (min-width: 900px) {

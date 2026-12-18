@@ -32,6 +32,12 @@ const { size = 26, light = false } = Astro.props;
     right: 0;
     bottom: 0;
     border-bottom: 2px dashed var(--c-sea);
+    animation: sew 1.1s 0.2s var(--ease-out) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo::after {
+      animation: none;
+    }
   }
   .logo--light {
     color: var(--c-ink-head);

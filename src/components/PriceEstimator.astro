@@ -92,7 +92,7 @@ const initialTotal = initial * initialPrice;
     <div class="est__total">
       <span class="est__figure" data-total>${initialTotal.toLocaleString('en-US')}</span>
       <span class="est__unit">
-        <span data-count>{initial}</span> <span data-unit-name>{flagship.units}</span> × <span data-unit>${initialPrice}</span>
+        <span data-count>{initial}</span> <span data-units-label>{flagship.units}</span> × <span data-unit>${initialPrice}</span>
       </span>
     </div>
     <p class="est__note" data-note>Delivery to your resort included. Half holds your date, the rest on handover.</p>
@@ -136,7 +136,7 @@ const initialTotal = initial * initialPrice;
     const totalEl = root.querySelector<HTMLElement>('[data-total]')!;
     const countEl = root.querySelector<HTMLElement>('[data-count]')!;
     const unitEl = root.querySelector<HTMLElement>('[data-unit]')!;
-    const unitNameEl = root.querySelector<HTMLElement>('[data-unit-name]')!;
+    const unitNameEl = root.querySelector<HTMLElement>('[data-units-label]')!;
     const noteEl = root.querySelector<HTMLElement>('[data-note]')!;
     const cta = root.querySelector<HTMLAnchorElement>('[data-cta]')!;
     const ctaWa = root.querySelector<HTMLAnchorElement>('[data-cta-wa]')!;
@@ -161,7 +161,21 @@ const initialTotal = initial * initialPrice;
       const band = bandFor(count);
       const unit = prices[band];
 
-      totalEl.textContent = `$${(count * unit).toLocaleString('en-US')}`;
+      const next = count * unit;
+      const from = Number(totalEl.dataset.v || next);
+      totalEl.dataset.v = String(next);
+      totalEl.classList.remove('is-bump');
+      void totalEl.offsetWidth;
+      if (from !== next) totalEl.classList.add('is-bump');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const k = reduce ? 1 : Math.min(1, (now - t0) / 380);
+        const v = Math.round(from + (next - from) * (1 - (1 - k) ** 3));
+        totalEl.textContent = `$${v.toLocaleString('en-US')}`;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
       countEl.textContent = String(count);
       unitEl.textContent = `$${unit}`;
       unitNameEl.textContent = product.dataset.unitName!;
@@ -235,8 +249,9 @@ const initialTotal = initial * initialPrice;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-sm);
-    background: var(--c-paper);
-    border: var(--stroke-hair) solid var(--c-rule);
+    background: var(--c-shell);
+    border: 2px dashed rgb(46 90 166 / 0.35);
+    border-radius: 8px;
     padding: var(--sp-lg) var(--sp-md);
   }
 
@@ -271,7 +286,7 @@ const initialTotal = initial * initialPrice;
     font-size: 17px;
     color: var(--c-ink);
     background: transparent;
-    border: var(--stroke-hair) solid var(--c-rule);
+    border: 1.5px solid var(--c-line);
     cursor: pointer;
     min-height: 56px;
     transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
@@ -297,7 +312,7 @@ const initialTotal = initial * initialPrice;
     text-align: center;
     color: var(--c-ink);
     background: transparent;
-    border: var(--stroke-hair) solid var(--c-rule);
+    border: 1.5px solid var(--c-line);
     /* The native spinners duplicate the − and + and crowd the number. */
     appearance: textfield;
     -moz-appearance: textfield;
@@ -349,14 +364,32 @@ const initialTotal = initial * initialPrice;
 
   .est__figure {
     font-family: var(--f-display);
+    font-weight: 700;
     font-size: 56px;
     line-height: 1;
-    color: var(--c-sea);
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-ink);
+  }
+  .est__figure.is-bump {
+    animation: bump 0.35s var(--ease-out);
+  }
+  @keyframes bump {
+    40% {
+      transform: scale(1.04);
+      color: var(--c-sea);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .est__figure.is-bump {
+      animation: none;
+    }
   }
 
   .est__unit {
     font-size: 16px;
-    color: var(--c-quiet);
+    font-weight: 500;
+    color: var(--c-body);
   }
 
   .est__note {
@@ -390,7 +423,7 @@ const initialTotal = initial * initialPrice;
 
   .est__options {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--sp-3xs);
   }
 
@@ -400,7 +433,7 @@ const initialTotal = initial * initialPrice;
     flex-direction: column;
     gap: 2px;
     padding: var(--sp-xs) var(--sp-sm);
-    border: var(--stroke-hair) solid var(--c-rule);
+    border: 1.5px solid var(--c-line);
     cursor: pointer;
     transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
   }
@@ -426,14 +459,25 @@ const initialTotal = initial * initialPrice;
     outline-offset: 2px;
   }
 
+  .est__option {
+    background: #fff;
+    border-radius: 6px;
+  }
+  .est__option:hover {
+    transform: translateY(-1px);
+  }
   .est__option-name {
     font-size: 16px;
+    font-weight: 600;
     line-height: 1.3;
   }
 
   .est__option-from {
     font-size: 14px;
-    opacity: 0.75;
+    color: var(--c-quiet);
+  }
+  .est__option:has(input:checked) .est__option-from {
+    color: var(--c-ink-fg);
   }
 
   .est__more {

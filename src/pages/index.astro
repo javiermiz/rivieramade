@@ -57,7 +57,7 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
     <div class="hero__grid">
       <div class="hero__text">
         <span class="cap rise">Welcome bags & boxes · Riviera Maya · Now booking 2027</span>
-        <h1 class="rise" style="animation-delay:.08s">Made by two sisters, twenty minutes from your venue.</h1>
+        <h1 class="rise" style="animation-delay:.08s">Made by two sisters, <em>twenty minutes</em> from your venue.</h1>
         <p class="hero__lede rise" style="animation-delay:.16s">
           Welcome bags, welcome boxes and wedding paper, cut, printed and packed by
           hand in Puerto Morelos — and driven to the resort by the same two people
@@ -80,6 +80,19 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
       </div>
     </div>
   </section>
+
+  <!-- ── Ticker: where we drive ───────────────────────────────── -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {[0, 1].map(() => (
+        <span class="ticker__run">
+          {[...deliversTo, 'Now booking 2027', 'Made by hand in Puerto Morelos'].map((w) => (
+            <span class="ticker__item">{w}</span>
+          ))}
+        </span>
+      ))}
+    </div>
+  </div>
 
   <!-- ── How it works ─────────────────────────────────────────── -->
   <section id="how" class="steps" aria-label="How it works">
@@ -219,7 +232,10 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
   .head h2,
   .making h2,
   .write h2 {
-    font-size: clamp(36px, 4.6vw, 64px);
+    font-size: clamp(38px, 5vw, 84px);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
   }
   .head p,
   .making p,
@@ -241,13 +257,21 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
     padding: var(--sp-xl) var(--container-pad) var(--sp-2xl);
   }
   .hero h1 {
-    font-size: clamp(42px, 5.2vw, 78px);
-    line-height: 0.98;
-    letter-spacing: -0.04em;
-    max-width: 15ch;
+    font-size: clamp(44px, 5.6vw, 104px);
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    max-width: 14ch;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--c-sea);
+    text-decoration: underline dashed var(--c-sea);
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
   }
   .hero__lede {
-    font-size: 19px;
+    font-size: clamp(18px, 1.25vw, 22px);
     line-height: 1.55;
     color: var(--c-body);
     max-width: 42ch;
@@ -296,6 +320,50 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
     overflow: hidden;
   }
 
+  /* ── ticker ───────────────────────────────────────────────── */
+  .ticker {
+    background: var(--c-ink);
+    color: var(--c-ink-head);
+    overflow: hidden;
+    padding-block: 14px;
+  }
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    animation: ticker 48s linear infinite;
+  }
+  .ticker:hover .ticker__track {
+    animation-play-state: paused;
+  }
+  .ticker__run {
+    display: flex;
+  }
+  .ticker__item {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    padding-inline: 22px;
+  }
+  .ticker__item::after {
+    content: '';
+    display: inline-block;
+    width: 22px;
+    margin-left: 44px;
+    vertical-align: middle;
+    border-top: 2px dashed var(--c-sand);
+  }
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__track {
+      animation: none;
+    }
+  }
+
   /* ── steps ────────────────────────────────────────────────── */
   .steps {
     background: var(--c-sand);
@@ -316,11 +384,32 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
   .steps__item:last-child {
     border-bottom: 0;
   }
+  .steps__item {
+    transition: background 0.3s var(--ease-out);
+  }
+  .steps__item:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
   .steps__n {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 2px dashed var(--c-ink);
+    border-radius: 50%;
     color: var(--c-ink);
+    font-size: 12px;
+    letter-spacing: 0;
+    transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out);
+  }
+  .steps__item:hover .steps__n {
+    background: var(--c-ink);
+    color: var(--c-sand);
   }
   .steps__title {
-    font-size: 28px;
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 700;
+    margin-top: 6px;
   }
   .steps__item p {
     font-size: 16px;
@@ -450,15 +539,19 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
   }
 
   @media (min-width: 900px) {
+    /* The text keeps the container's left edge; the photographs run to the
+       right edge of the screen. */
     .hero__grid {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      max-width: var(--container-max);
-      margin-inline: auto;
-      min-height: min(78vh, 760px);
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      min-height: min(86vh, 860px);
     }
     .hero__text {
       justify-content: center;
-      padding: var(--sp-2xl) var(--sp-2xl) var(--sp-2xl) var(--container-pad);
+      padding: var(--sp-2xl) var(--sp-3xl) var(--sp-2xl)
+        max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
+    }
+    .hero__photos {
+      padding: 0 0 0 6px;
     }
     .hero__photos {
       aspect-ratio: auto;

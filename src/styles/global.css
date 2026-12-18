@@ -26,10 +26,12 @@
   --c-ochre: #2e5aa6;   /* accents follow the thread */
   --c-kraft-deep: #8a6a43;
 
-  --c-body: #3b3833;
-  --c-quiet: #6b645a;
-  --c-faint: #7a7368;
-  --c-rule: #d3c9b7;
+  /* Text steps, each one checked for at least 4.5:1 on the canvas. */
+  --c-body: #34312c;
+  --c-quiet: #5a534a;
+  --c-faint: #5f584e;
+  --c-rule: #c9bda8;
+  --c-line: rgb(38 36 33 / 0.22);
 
   --stitch: 2px dashed rgb(46 90 166 / 0.5);
 
@@ -50,8 +52,8 @@
      The container caps at the design width so ultra-wide screens centre the
      content instead of stretching it edge to edge. Raise --container-max to
      let the layout breathe wider. */
-  --container-max: 1440px;
-  --container-pad: 26px;
+  --container-max: 1720px;
+  --container-pad: 22px;
   --section-py: 52px;
   --section-gap: 28px;
 
@@ -86,7 +88,7 @@
 
 @media (min-width: 900px) {
   :root {
-    --container-pad: 64px;
+    --container-pad: 48px;
     --section-py: 92px;
     --section-gap: 48px;
   }
@@ -94,7 +96,7 @@
 
 @media (min-width: 1280px) {
   :root {
-    --container-pad: 124px;
+    --container-pad: 72px;
     --section-py: 120px;
     --section-gap: 60px;
     --ratio-window: 4 / 5;
@@ -337,9 +339,52 @@ button:focus-visible {
   }
 }
 
+@media (min-width: 1600px) {
+  :root {
+    --container-pad: 96px;
+  }
+}
+
 /* ============================================================
-   Motion — one orchestrated entrance, and nothing else
+   Motion — entrances, and small answers to the hand
    ============================================================ */
+
+/* Buttons: the arrow steps forward, the button lifts a hair. */
+.btn {
+  transition:
+    background 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgb(38 36 33 / 0.55);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Photographs breathe in their frame on hover. */
+.shot {
+  overflow: hidden;
+}
+.shot img {
+  transition: transform 1.2s var(--ease-out);
+}
+.shot:hover img {
+  transform: scale(1.04);
+}
+
+/* The stitch "sews itself" when a stitched line comes into view. */
+@keyframes sew {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
 
 .rise {
   animation: rise var(--m-rise) var(--ease-out) both;
@@ -411,6 +456,13 @@ button:focus-visible {
   .rise {
     animation: none;
   }
+  .btn,
+  .btn:hover,
+  .shot img,
+  .shot:hover img {
+    transition: none;
+    transform: none;
+  }
   html {
     scroll-behavior: auto;
   }
@@ -423,3 +475,4 @@ button:focus-visible {
     transition: none;
   }
 }
+

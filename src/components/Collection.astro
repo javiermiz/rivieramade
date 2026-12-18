@@ -84,6 +84,36 @@ const { withExtras = true, local = true } = Astro.props;
     border-radius: 6px;
   }
 
+  .col__card {
+    transition:
+      transform 0.35s var(--ease-out),
+      box-shadow 0.35s var(--ease-out),
+      border-color 0.35s var(--ease-out);
+  }
+  .col__card:hover {
+    transform: translateY(-6px) rotate(-0.4deg);
+    border-color: var(--c-sea);
+    box-shadow: 0 22px 40px -26px rgb(38 36 33 / 0.5);
+  }
+  .col__card:nth-child(even):hover {
+    transform: translateY(-6px) rotate(0.4deg);
+  }
+  .col__price-it {
+    transition: color 0.2s, border-color 0.2s, padding 0.25s var(--ease-out);
+  }
+  .col__card:hover .col__price-it {
+    color: var(--c-sea);
+    border-color: var(--c-sea);
+    padding-left: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .col__card,
+    .col__card:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+
   .col__card.is-featured {
     border: 2px dashed var(--c-sea);
     background: #fff;
@@ -100,7 +130,9 @@ const { withExtras = true, local = true } = Astro.props;
   }
 
   .col__name {
-    font-size: clamp(24px, 2.2vw, 30px);
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
   }
 
   .col__pitch {
