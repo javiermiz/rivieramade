@@ -5,7 +5,8 @@ import Footer from '../components/Footer.astro';
 import Shot from '../components/Shot.astro';
 import Wave from '../components/Wave.astro';
 import toteBeach from '../assets/tote-beach.jpg';
-import { contact, mailtoFor, pricing, deliversTo, site, origin } from '../config';
+import Collection from '../components/Collection.astro';
+import { contact, mailtoFor, pricing, deliversTo, site, origin, planner, products, whatsappNumber } from '../config';
 
 const relief = [
   {
@@ -26,25 +27,27 @@ const relief = [
   },
 ];
 
-const priceLine = pricing
-  .map((t) => `$${t.price} for ${t.label.replace(' bags', '').replace('50 or more', 'fifty or more')}`)
+const priceLine = products
+  .map((p) => `${p.name} from $${Math.min(...p.prices)}`)
   .join(' · ');
 
 const terms = [
-  ['Price', `${priceLine} — USD, delivery included`],
-  ['Minimum', 'Twelve bags'],
+  ['Price', `${priceLine} — USD each, delivery included`],
+  ['Referral', `${planner.commission}% of every order you send us, paid when the balance is paid`],
+  ['Trade price', `Or buy at ${planner.tradeDiscount}% off and bill your couple yourself — your name on the invoice, not ours`],
+  ['Minimum', 'Twelve pieces'],
   ['Lead time', 'Four to six weeks comfortably · ten days is possible, ask first'],
   ['Count due', 'Ten days before the wedding · leftovers collected, never billed'],
   ['Proof', 'A drawing of the bag within a day, free, before anything is charged'],
   ['Payment', 'Half to hold the date, the balance on delivery'],
-  ['Capacity', 'One wedding a week — we tell you early when a week is taken'],
+  ['Capacity', 'A limited number of weddings a week — we tell you the same day whether yours is open'],
   ['Delivery', `${deliversTo.join(', ')} — and nowhere else`],
-  /* No referral row at all. There is no commission, and a table is a list of
-     what a planner gets, not a place to answer a question she has not asked.
-     Raised in conversation, the answer is that the price is the same whether
-     she sends them or they find us. */
   ['Language', 'English or Spanish — hablamos español'],
 ];
+
+const plannerWa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  "Hello — I'm a wedding planner at [studio]. I'd like your planner terms and a sample set.",
+)}`;
 
 const sampleMailto = `mailto:${contact.email}?subject=${encodeURIComponent(
   'Sample set for our studio',
@@ -84,13 +87,14 @@ Thank you,
         <span class="cap">For planners and venues</span>
         <h1>When the box doesn’t arrive, it’s your telephone that rings.</h1>
         <p class="hero__lede">
-          We make one thing — the welcome bag — twenty minutes up the road, and
-          deliver it to your venue. Nothing crosses a border, twelve bags is a real
-          order, and the count can move until ten days out.
+          Welcome bags, welcome boxes and the paper around a wedding, made twenty
+          minutes up the road and delivered to your venue. Nothing crosses a border,
+          twelve is a real order, the count can move until ten days out — and{' '}
+          {planner.commission}% of every order you send comes back to you.
         </p>
         <div class="hero__cta">
-          <a href={sampleMailto} class="btn">Ask for a sample set</a>
-          <span class="hero__note">Free, and it stays on your shelf</span>
+          <a href={plannerWa} class="btn">Ask for a sample set</a>
+          <a href={sampleMailto} class="hero__note">or by email — free, and it stays on your shelf</a>
         </div>
       </div>
       <div class="hero__window">
@@ -102,6 +106,21 @@ Thank you,
           eager
         />
       </div>
+    </div>
+  </section>
+
+  <!-- ── What you can offer your couples ─────────────────────── -->
+  <section class="section collection">
+    <div class="container collection__inner">
+      <div class="collection__head">
+        <h2>What you can offer your couples</h2>
+        <p>
+          Retail prices, delivered. At trade you pay {planner.tradeDiscount}% less and
+          set your own price; on referral your couple pays these and you receive{' '}
+          {planner.commission}%.
+        </p>
+      </div>
+      <Collection local={false} />
     </div>
   </section>
 
@@ -176,6 +195,26 @@ Thank you,
 </Base>
 
 <style>
+  .collection__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-xl);
+  }
+  .collection__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-sm);
+    max-width: 62ch;
+  }
+  .collection h2 {
+    font-size: clamp(34px, 4.2vw, 58px);
+  }
+  .collection__head p {
+    font-size: 17.5px;
+    color: var(--c-body);
+    line-height: 1.75;
+  }
+
   /* ── hero ─────────────────────────────────────────────────── */
   .hero__grid {
     display: grid;

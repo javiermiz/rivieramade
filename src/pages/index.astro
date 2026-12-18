@@ -11,7 +11,10 @@ import totePrint from '../assets/tote-print.jpg';
 import studio from '../assets/studio.jpg';
 import Wave from '../components/Wave.astro';
 import PriceEstimator from '../components/PriceEstimator.astro';
-import { contact, mailto, whatsapp, deliversTo } from '../config';
+import Collection from '../components/Collection.astro';
+import Compare from '../components/Compare.astro';
+import StickyCta from '../components/StickyCta.astro';
+import { contact, mailto, whatsapp, deliversTo, lowestPrice, flagship, planner } from '../config';
 
 const care = [
   {
@@ -45,15 +48,20 @@ const deliveryLine = `We deliver to ${deliversTo
           Something lovely, <i>already</i> in the room.
         </h1>
         <p class="hero__lede rise" style="animation-delay:.26s">
-          One welcome bag, made by hand in Puerto Morelos and carried to your resort
-          three days before you marry. It never crosses a border, and you never carry
-          a thing.
+          Welcome bags and boxes printed with your names, filled with what guests
+          need on this coast, and delivered to your resort three days before you
+          marry. Made in Puerto Morelos — nothing crosses a border, and you carry
+          nothing.
         </p>
         <div class="hero__cta rise" style="animation-delay:.36s">
-          <a href={mailto} class="btn">Write to us</a>
-          <a href={whatsapp} class="hero__wa">or send us a WhatsApp</a>
-          <span class="hero__note">A drawing of your bag comes back the same day</span>
+          <a href={whatsapp} class="btn">Free drawing on WhatsApp</a>
+          <a href={mailto} class="hero__wa">or write to us by email</a>
         </div>
+        <ul class="hero__proof rise" style="animation-delay:.44s">
+          <li>Filled bags from ${Math.min(...flagship.prices)}, delivered</li>
+          <li>Your drawing back the same day</li>
+          <li>Final count up to ten days out</li>
+        </ul>
       </div>
       <div class="hero__window rise" style="animation-delay:.2s">
         <Shot
@@ -67,20 +75,35 @@ const deliveryLine = `We deliver to ${deliversTo
     </div>
   </section>
 
-  <!-- ── II. The bag ─────────────────────────────────────────── -->
+  <!-- ── II. What we make ────────────────────────────────────── -->
+  <section id="collection" class="section collection">
+    <div class="container collection__inner">
+      <div class="collection__head reveal">
+        <span class="cap">What we make</span>
+        <h2>Four ways to welcome them.</h2>
+        <p>
+          Every one is printed with your names, your date and your colours, packed
+          by hand and delivered assembled. Prices are per piece, delivered to your
+          resort, and ease from twelve up.
+        </p>
+      </div>
+      <Collection />
+    </div>
+  </section>
+
+  <!-- ── III. The making ─────────────────────────────────────── -->
   <section id="bag" class="section bag">
     <div class="bleed bag__grid">
       <div class="bag__text reveal">
-        <h2>The welcome bag. Nothing else.</h2>
+        <h2>Printed for your wedding, and no one else's.</h2>
         <p>
-          A cotton tote carrying your names and your date, and inside it the weekend
-          printed on a card, two bottle labels and a luggage tag. Every piece is cut
-          and printed by the two of us, for your wedding and no one else's.
+          Every tote, label, card and seal is drawn for your wedding and printed by
+          hand in one or two inks. You see a drawing before anything is printed, and
+          nothing is printed until you say yes.
         </p>
         <p>
-          There is no catalogue and there are no packages with silly names. We take one
-          wedding a week, and when a week is taken we say so early rather than take the
-          order and hope.
+          We book a limited number of weddings each week and tell you the same day
+          whether yours is open, so a date is never taken on hope.
         </p>
         <ul class="bag__pills">
           <li class="cap pill">Your names</li>
@@ -126,7 +149,7 @@ const deliveryLine = `We deliver to ${deliversTo
       />
       <div class="quote__inner reveal">
         <Wave />
-        <h2><i>One wedding a week</i> — so yours is the only one on the table.</h2>
+        <h2>Two sisters, <i>twenty minutes</i> from your resort.</h2>
         <p>
           Two sisters, one room in Puerto Morelos, twenty minutes from most of the
           resorts on this coast. Your bags are cut, pressed and packed by the two
@@ -152,19 +175,48 @@ const deliveryLine = `We deliver to ${deliversTo
     </div>
   </section>
 
+  <!-- ── Why not the cheap tote ──────────────────────────────── -->
+  <section id="compare" class="section compare">
+    <div class="container compare__inner">
+      <div class="compare__head reveal">
+        <h2>Why not the $12 tote online?</h2>
+        <p>
+          You can, and some couples do. Here is everything the $12 leaves for you to
+          buy, carry and do yourself in your wedding week.
+        </p>
+      </div>
+      <Compare />
+    </div>
+  </section>
+
   <!-- ── IV. Price ───────────────────────────────────────────── -->
   <section id="price" class="section price">
     <div class="container price__grid">
       <div class="price__text reveal">
         <h2>Published, so you needn't ask.</h2>
         <p>
-          The price eases as the order grows, because drawing it and driving it out
-          cost the same for twelve bags or for sixty. Twelve is where we start, and
-          there is no setup fee.
+          Choose one, say how many, and see the total. The price eases as the order
+          grows, because drawing it and driving it out cost the same for twelve or
+          for sixty. Twelve is where we start, and there is no setup fee.
         </p>
         <p class="price__where">{deliveryLine}</p>
       </div>
       <PriceEstimator />
+    </div>
+  </section>
+
+  <!-- ── For planners ────────────────────────────────────────── -->
+  <section class="section planners-strip">
+    <div class="container planners-strip__inner reveal">
+      <div>
+        <span class="cap">Wedding planners & resort coordinators</span>
+        <h2>Planning someone else's wedding?</h2>
+        <p>
+          Trade prices, {planner.commission}% back on every order you send, and a
+          free sample printed with your studio's name.
+        </p>
+      </div>
+      <a class="btn" href="/planners">See the planner terms</a>
     </div>
   </section>
 
@@ -188,7 +240,7 @@ const deliveryLine = `We deliver to ${deliversTo
           — the same day, at no cost, and yours to keep even if you go elsewhere. No
           form, no call, no sequence of emails afterwards.
         </p>
-        <a href={mailto} class="btn btn--light">Write to us</a>
+        <a href={whatsapp} class="btn btn--light">Send it on WhatsApp</a>
         <a class="write__mail" href={mailto}>{contact.email}</a>
         <a class="write__mail" href={whatsapp}>{contact.phoneShown} on WhatsApp</a>
       </div>
@@ -214,6 +266,7 @@ const deliveryLine = `We deliver to ${deliversTo
   </section>
 
   <Footer />
+  <StickyCta />
 </Base>
 
 <style>
@@ -261,10 +314,76 @@ const deliveryLine = `We deliver to ${deliversTo
     border-bottom: var(--stroke-hair) solid rgb(201 138 75 / 0.5);
     padding-bottom: 2px;
     align-self: center;
+    white-space: nowrap;
   }
-  .hero__note {
-    font-size: 16px;
-    color: var(--c-quiet);
+  .hero__proof {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2xs) var(--sp-md);
+    font-size: 15.5px;
+    color: var(--c-body);
+  }
+  .hero__proof li {
+    position: relative;
+    padding-left: 1.4em;
+  }
+  .hero__proof li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--c-sea);
+  }
+
+  /* ── collection, compare, planners strip ─────────────────── */
+  .collection__inner,
+  .compare__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-xl);
+  }
+  .collection__head,
+  .compare__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-sm);
+    max-width: 62ch;
+  }
+  .collection h2,
+  .compare h2,
+  .planners-strip h2 {
+    font-size: clamp(36px, 4.6vw, 64px);
+  }
+  .collection__head p,
+  .compare__head p,
+  .planners-strip p {
+    font-size: 17.5px;
+    color: var(--c-body);
+    line-height: 1.75;
+  }
+  .planners-strip__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-lg);
+    align-items: flex-start;
+    border-top: var(--stroke-hair) solid var(--c-rule);
+    border-bottom: var(--stroke-hair) solid var(--c-rule);
+    padding-block: var(--sp-xl);
+  }
+  .planners-strip__inner > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-xs);
+    max-width: 56ch;
+  }
+  @media (min-width: 900px) {
+    .planners-strip__inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
   }
 
 

@@ -6,7 +6,7 @@ import Shot from '../../components/Shot.astro';
 import toteBeach from '../../assets/tote-beach.jpg';
 import toteLinen from '../../assets/tote-linen.jpg';
 import { venues, type Venue } from '../../data/venues';
-import { contact, mailtoFor, tierFor, site, origin } from '../../config';
+import { contact, mailtoFor, tierFor, site, origin, lowestPrice } from '../../config';
 
 export function getStaticPaths() {
   return venues.map((venue) => ({ params: { slug: venue.slug }, props: { venue } }));
@@ -189,14 +189,15 @@ const schemaNodes = [
   <section class="section bag">
     <div class="container bag__grid">
       <div class="bag__text reveal">
-        <h2>The welcome bag. Nothing else.</h2>
+        <h2>Welcome bags and boxes, made nearby.</h2>
         <p>
-          A cotton tote carrying your names and your date, and inside it the weekend
-          printed on a card, two bottle labels and a luggage tag. Assembled here, so
-          nothing at all travels in your suitcase.
+          A tote printed with your names and your date, filled with what guests
+          reach for on this coast — water, reef-safe sunscreen, electrolytes, a
+          local snack — or a rigid welcome box with mezcal, vanilla and coffee from
+          here. Assembled nearby, so nothing at all travels in your suitcase.
         </p>
         <p class="bag__price">
-          From ${Math.min(...[23])} a bag, delivered — see the whole scale on the
+          From ${lowestPrice} a piece, delivered — see every option on the
           <a href="/#price">price page</a>.
         </p>
       </div>

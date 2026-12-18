@@ -10,19 +10,44 @@
  * It renders complete without JavaScript: the default count is priced on the
  * server and the tier table is real markup. The script only makes it live.
  */
-import { pricing, tierFor, quickCounts, mailtoFor } from '../config';
+import { products, bands, bandFor, flagship, quickCounts, mailtoFor, whatsappFor } from '../config';
 
 const initial = 30;
-const initialTier = tierFor(initial);
-const initialTotal = initial * initialTier.price;
+const initialBand = bandFor(initial);
+const initialPrice = flagship.prices[initialBand];
+const initialTotal = initial * initialPrice;
 ---
 
 <div class="est" data-est>
   <div class="est__controls">
+    <fieldset class="est__pick">
+      <legend class="est__label">Which one?</legend>
+      <div class="est__options">
+        {
+          products.map((p) => (
+            <label class="est__option">
+              <input
+                type="radio"
+                name="product"
+                value={p.id}
+                checked={p.id === flagship.id}
+                data-product
+                data-prices={p.prices.join(',')}
+                data-unit-name={p.units}
+                data-plural={p.plural}
+              />
+              <span class="est__option-name">{p.name}</span>
+              <span class="est__option-from">from ${Math.min(...p.prices)}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
     <div class="est__ask">
-    <label class="est__label" for="bags">How many bags?</label>
+    <label class="est__label" for="bags">How many?</label>
     <div class="est__field">
-      <button type="button" class="est__step" data-step="-5" aria-label="Five fewer bags">–</button>
+      <button type="button" class="est__step" data-step="-5" aria-label="Five fewer">–</button>
       <input
         class="est__input"
         id="bags"
@@ -35,7 +60,7 @@ const initialTotal = initial * initialTier.price;
         value={initial}
         data-input
       />
-      <button type="button" class="est__step" data-step="5" aria-label="Five more bags">+</button>
+      <button type="button" class="est__step" data-step="5" aria-label="Five more">+</button>
     </div>
   </div>
 
@@ -66,14 +91,17 @@ const initialTotal = initial * initialTier.price;
     <div class="est__total">
       <span class="est__figure" data-total>${initialTotal.toLocaleString('en-US')}</span>
       <span class="est__unit">
-        <span data-count>{initial}</span> bags × <span data-unit>${initialTier.price}</span>
+        <span data-count>{initial}</span> <span data-unit-name>{flagship.units}</span> × <span data-unit>${initialPrice}</span>
       </span>
     </div>
     <p class="est__note" data-note>Delivery to your resort included. Half holds your date, the rest on handover.</p>
   </div>
 
-    <a class="btn est__cta" href={mailtoFor(initial)} data-cta>
-      Write to us with these numbers
+    <a class="btn est__cta" href={whatsappFor(initial, flagship.plural)} data-cta-wa>
+      Send these numbers on WhatsApp
+    </a>
+    <a class="est__mail" href={mailtoFor(initial, flagship.plural)} data-cta>
+      or by email
     </a>
 
     <p class="est__more">
@@ -83,13 +111,13 @@ const initialTotal = initial * initialTier.price;
   </div>
 
   <table class="est__tiers">
-    <caption class="cap">Price per bag, delivered</caption>
+    <caption class="cap">Price each, delivered and assembled</caption>
     <tbody>
       {
-        pricing.map((tier) => (
-          <tr data-tier={tier.from} class={tier.from === initialTier.from ? 'is-on' : undefined}>
-            <th scope="row">{tier.label}</th>
-            <td>${tier.price}</td>
+        bands.map((band, i) => (
+          <tr data-tier={i} class={i === initialBand ? 'is-on' : undefined}>
+            <th scope="row">{band.label}</th>
+            <td data-tier-price>${flagship.prices[i]}</td>
           </tr>
         ))
       }
@@ -98,7 +126,7 @@ const initialTotal = initial * initialTier.price;
 </div>
 
 <script>
-  import { pricing, tierFor, mailtoFor } from '../config';
+  import { bandFor, mailtoFor, whatsappFor } from '../config';
 
   const root = document.querySelector<HTMLElement>('[data-est]');
   if (root) {
@@ -106,41 +134,58 @@ const initialTotal = initial * initialTier.price;
     const totalEl = root.querySelector<HTMLElement>('[data-total]')!;
     const countEl = root.querySelector<HTMLElement>('[data-count]')!;
     const unitEl = root.querySelector<HTMLElement>('[data-unit]')!;
+    const unitNameEl = root.querySelector<HTMLElement>('[data-unit-name]')!;
     const noteEl = root.querySelector<HTMLElement>('[data-note]')!;
     const cta = root.querySelector<HTMLAnchorElement>('[data-cta]')!;
+    const ctaWa = root.querySelector<HTMLAnchorElement>('[data-cta-wa]')!;
     const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-quick]')];
     const rows = [...root.querySelectorAll<HTMLElement>('[data-tier]')];
+    const radios = [...root.querySelectorAll<HTMLInputElement>('[data-product]')];
 
     const notes = {
       base: 'Delivery to your resort included. Half holds your date, the rest on handover.',
       best: 'That is our best price, and delivery is included. Half holds your date, the rest on handover.',
       big: 'Above a hundred we will want to talk about the date before we promise it — say the number and we answer the same day.',
       small:
-        'Under twelve we still say yes, we just price it by hand. Tell us the number in the email.',
+        'Under twelve we still say yes, we just price it by hand. Tell us the number in your message.',
     };
 
-    const render = (n: number) => {
-      const bags = Math.min(400, Math.max(1, Math.round(n) || 1));
-      const tier = tierFor(bags);
-      const unit = tier.price;
+    const current = () => radios.find((r) => r.checked) ?? radios[0];
 
-      totalEl.textContent = `$${(bags * unit).toLocaleString('en-US')}`;
-      countEl.textContent = String(bags);
+    const render = (n: number) => {
+      const count = Math.min(400, Math.max(1, Math.round(n) || 1));
+      const product = current();
+      const prices = product.dataset.prices!.split(',').map(Number);
+      const band = bandFor(count);
+      const unit = prices[band];
+
+      totalEl.textContent = `$${(count * unit).toLocaleString('en-US')}`;
+      countEl.textContent = String(count);
       unitEl.textContent = `$${unit}`;
-      cta.href = mailtoFor(bags);
+      unitNameEl.textContent = product.dataset.unitName!;
+      cta.href = mailtoFor(count, product.dataset.plural);
+      ctaWa.href = whatsappFor(count, product.dataset.plural);
 
       noteEl.textContent =
-        bags < 12 ? notes.small : bags > 100 ? notes.big : unit === 23 ? notes.best : notes.base;
+        count < 12
+          ? notes.small
+          : count > 100
+            ? notes.big
+            : band === prices.length - 1
+              ? notes.best
+              : notes.base;
 
-      rows.forEach((row) =>
-        row.classList.toggle('is-on', Number(row.dataset.tier) === tier.from),
-      );
+      rows.forEach((row, i) => {
+        row.classList.toggle('is-on', i === band);
+        row.querySelector('[data-tier-price]')!.textContent = `$${prices[i]}`;
+      });
       chips.forEach((chip) =>
-        chip.setAttribute('aria-pressed', Number(chip.dataset.quick) === bags ? 'true' : 'false'),
+        chip.setAttribute('aria-pressed', Number(chip.dataset.quick) === count ? 'true' : 'false'),
       );
     };
 
     input.addEventListener('input', () => render(input.valueAsNumber));
+    radios.forEach((radio) => radio.addEventListener('change', () => render(input.valueAsNumber)));
 
     chips.forEach((chip) =>
       chip.addEventListener('click', () => {
@@ -157,8 +202,24 @@ const initialTotal = initial * initialTier.price;
       }),
     );
 
+    // A product card's "Price it" link preselects that product here.
+    document.querySelectorAll<HTMLElement>('[data-choose]').forEach((el) =>
+      el.addEventListener('click', () => {
+        const radio = radios.find((x) => x.value === el.dataset.choose);
+        if (radio) {
+          radio.checked = true;
+          render(input.valueAsNumber);
+        }
+      }),
+    );
+
+    // Arriving from another page's "Price it": /?pick=box#price.
+    const pick = new URLSearchParams(location.search).get('pick');
+    const picked = radios.find((x) => x.value === pick);
+    if (picked) picked.checked = true;
+
     // Guard against a stale value restored by the browser on reload.
-    render(input.valueAsNumber || pricing[1].from);
+    render(input.valueAsNumber || 30);
   }
 </script>
 
@@ -298,6 +359,72 @@ const initialTotal = initial * initialTier.price;
 
   .est__cta {
     width: 100%;
+  }
+
+  .est__mail {
+    align-self: center;
+    font-size: 15.5px;
+    color: var(--c-ochre);
+    border-bottom: var(--stroke-hair) solid rgb(201 138 75 / 0.5);
+  }
+
+  /* The product picker: four cards that are really radios, so they work
+     with a keyboard and without JavaScript. */
+  .est__pick {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2xs);
+  }
+
+  .est__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3xs);
+  }
+
+  .est__option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--sp-xs) var(--sp-sm);
+    border: var(--stroke-hair) solid var(--c-rule);
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+  }
+
+  .est__option:hover {
+    border-color: var(--c-sea);
+  }
+
+  .est__option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .est__option:has(input:checked) {
+    background: var(--c-ink);
+    border-color: var(--c-ink);
+    color: var(--c-paper);
+  }
+
+  .est__option:has(input:focus-visible) {
+    outline: 2px solid var(--c-sea);
+    outline-offset: 2px;
+  }
+
+  .est__option-name {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .est__option-from {
+    font-size: 14px;
+    opacity: 0.75;
   }
 
   .est__more {

@@ -13,7 +13,7 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Wave from '../components/Wave.astro';
-import { site, mailto, contact, pricing, deliversTo, origin } from '../config';
+import { site, mailto, contact, pricing, deliversTo, origin, products, extras, lowestPrice } from '../config';
 
 const low = Math.min(...pricing.map((t) => t.price));
 const high = Math.max(...pricing.map((t) => t.price));
@@ -25,15 +25,19 @@ const faqs = [
   },
   {
     q: 'How much is a welcome bag?',
-    a: `Between $${low} and $${high} US dollars a bag, delivered. The price eases as the order grows: $${pricing[0].price} for ${pricing[0].label}, $${pricing[1].price} for ${pricing[1].label}, and $${pricing[2].price} at ${pricing[2].label.toLowerCase()}. Delivery to your resort is included and there is no setup fee.`,
+    a: `Our filled Welcome Bag is between $${low} and $${high} US dollars a bag, delivered: $${pricing[0].price} for ${pricing[0].label}, $${pricing[1].price} for ${pricing[1].label}, and $${pricing[2].price} at ${pricing[2].label.toLowerCase()}. The rest of what we make starts at: ${products.map((p) => `${p.name} $${Math.min(...p.prices)}`).join(', ')}. Delivery to your resort is included and there is no setup fee.`,
   },
   {
     q: 'Is there a minimum order?',
-    a: `Twelve bags. Below that the drive out costs us more than the order is worth, so twelve is where we start.`,
+    a: `Twelve pieces. Below that the drive out costs us more than the order is worth, so twelve is where we start.`,
   },
   {
     q: 'What is in the bag?',
-    a: `A cotton tote printed with your names and your date, and inside it your weekend printed on a card, two bottle labels and a luggage tag. One thing, made well. There is no catalogue and there are no packages with invented names.`,
+    a: `It depends which one you choose. ${products.map((p) => `${p.name}: ${p.contents.join(', ').toLowerCase()}.`).join(' ')} Every piece is printed with your names, your date and your colours.`,
+  },
+  {
+    q: 'Do you make anything besides bags?',
+    a: `Yes, on the same order and the same delivery: ${extras.map((x) => `${x.name.toLowerCase()} (from $${x.from} a ${x.per})`).join(', ')}.`,
   },
   {
     q: 'Can I see what it will look like before I pay anything?',
@@ -45,7 +49,7 @@ const faqs = [
   },
   {
     q: 'How far in advance should I order?',
-    a: `Four to six weeks is comfortable. Ten days is possible — ask first, because we take one wedding a week and when a week is taken we say so early rather than accept the order and hope.`,
+    a: `Four to six weeks is comfortable. Ten days is possible — ask first, because we book a limited number of weddings each week and when a week is full we say so the same day rather than accept the order and hope.`,
   },
   {
     q: 'When and where do you deliver?',
@@ -61,7 +65,7 @@ const faqs = [
   },
   {
     q: 'Who actually makes them?',
-    a: `Two sisters, in one room in Puerto Morelos, twenty minutes from most of the resorts on this coast. Every piece is cut and pressed by the two of us, which is also why we only take one wedding a week.`,
+    a: `Two sisters, in one room in Puerto Morelos, twenty minutes from most of the resorts on this coast. Every piece is cut and pressed by the two of us, which is also why we book a limited number of weddings each week.`,
   },
   {
     q: 'Do you speak English?',

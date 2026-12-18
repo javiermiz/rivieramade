@@ -1,0 +1,107 @@
+---
+/**
+ * The question every couple asks after seeing a $12 tote online: why pay
+ * more? Answered line by line, with the costs the cheap tote leaves out.
+ * Figures are ranges a couple can check themselves, not our numbers.
+ */
+import { flagship } from '../config';
+
+const rows = [
+  ['The tote', 'About $5–12 each, online', 'Included'],
+  ['What goes inside', 'Another $8–15 a bag, bought at home or at the resort shop', 'Included'],
+  ['Getting it here', 'Extra luggage, and customs may stop forty identical bags', 'Made twenty minutes away'],
+  ['Putting it together', 'An evening of your wedding week, in your room', 'Assembled before it leaves'],
+  ['Into the rooms', 'You arrange it with the resort', 'We hand it to the resort three days ahead, signed for'],
+  ['The final count', 'Fixed the day you order', 'Moves until ten days out'],
+];
+---
+
+<div class="cmp">
+  <table class="cmp__table">
+    <thead>
+      <tr>
+        <th scope="col"><span class="sr">Step</span></th>
+        <th scope="col">The $12 tote</th>
+        <th scope="col" class="cmp__us">{flagship.name}, from ${Math.min(...flagship.prices)}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(([step, diy, us]) => (
+          <tr>
+            <th scope="row">{step}</th>
+            <td>{diy}</td>
+            <td class="cmp__us">{us}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">What it really costs</th>
+        <td>$20–30 a bag, and your week</td>
+        <td class="cmp__us">One price, nothing to carry</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+<style>
+  .cmp {
+    overflow-x: auto;
+  }
+
+  .cmp__table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 15.5px;
+  }
+
+  .cmp__table th,
+  .cmp__table td {
+    text-align: left;
+    vertical-align: top;
+    padding: var(--sp-xs) var(--sp-sm);
+    border-bottom: var(--stroke-hair) solid var(--c-rule);
+    color: var(--c-body);
+  }
+
+  .cmp__table thead th {
+    font-family: var(--f-display);
+    font-size: 21px;
+    font-weight: 400;
+    color: var(--c-ink);
+  }
+
+  .cmp__table tbody th,
+  .cmp__table tfoot th {
+    font-weight: 500;
+    color: var(--c-ink);
+    width: 22%;
+  }
+
+  .cmp__us {
+    background: rgb(255 255 255 / 0.45);
+    color: var(--c-ink) !important;
+  }
+
+  thead .cmp__us {
+    color: var(--c-sea) !important;
+  }
+
+  .cmp__table tfoot th,
+  .cmp__table tfoot td {
+    border-bottom: 0;
+    font-size: 17px;
+    padding-top: var(--sp-sm);
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+</style>

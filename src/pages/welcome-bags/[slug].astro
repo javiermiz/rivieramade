@@ -13,7 +13,7 @@ import toteBeach from '../../assets/tote-beach.jpg';
 import toteLinen from '../../assets/tote-linen.jpg';
 import CoastMap from '../../components/CoastMap.astro';
 import { towns, type Town } from '../../data/towns';
-import { contact, site, origin, pricing } from '../../config';
+import { contact, site, origin, pricing, lowestPrice } from '../../config';
 
 export function getStaticPaths() {
   return towns.map((town) => ({ params: { slug: town.slug }, props: { town } }));
@@ -148,14 +148,15 @@ const schemaNodes = [
   <section class="section bag">
     <div class="container bag__grid">
       <div class="bag__text reveal">
-        <h2>The welcome bag. Nothing else.</h2>
+        <h2>Welcome bags and boxes, made nearby.</h2>
         <p>
-          A cotton tote carrying your names and your date, and inside it the
-          weekend printed on a card, two bottle labels and a luggage tag. Cut and
-          pressed by the two of us, for your wedding and no one else's.
+          A tote printed with your names and your date, filled with what guests
+          reach for on this coast — water, reef-safe sunscreen, electrolytes, a
+          local snack — or a rigid welcome box with mezcal, vanilla and coffee from
+          here. Assembled nearby, so nothing at all travels in your suitcase.
         </p>
         <p class="bag__price">
-          From ${low} a bag, delivered — the whole scale is on the{' '}
+          From ${lowestPrice} a piece, delivered — every option is on the{' '}
           <a href="/#price">price page</a>, and the rest is answered in the{' '}
           <a href="/faq">questions</a>.
         </p>

@@ -1,0 +1,53 @@
+---
+/**
+ * A phone-only bar that keeps the one action in reach once the hero has
+ * scrolled away. Hidden on wide screens, where the nav already carries it.
+ */
+import { whatsapp } from '../config';
+---
+
+<a class="sticky-cta" href={whatsapp} data-sticky-cta>Free drawing on WhatsApp</a>
+
+<script>
+  // Out of the way wherever the page already shows its own button.
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const own = [...document.querySelectorAll('.hero, [data-est], #write, footer')];
+  if (bar && own.length) {
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      bar.classList.toggle('is-on', seen.size === 0);
+    });
+    own.forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  .sticky-cta {
+    position: fixed;
+    left: var(--sp-sm);
+    right: var(--sp-sm);
+    bottom: calc(var(--sp-sm) + env(safe-area-inset-bottom));
+    z-index: 50;
+    display: block;
+    text-align: center;
+    padding: 16px;
+    border-radius: 999px;
+    background: var(--c-sea);
+    color: var(--c-paper);
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+    transform: translateY(160%);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .sticky-cta.is-on {
+    transform: none;
+  }
+  @media (min-width: 900px) {
+    .sticky-cta {
+      display: none;
+    }
+  }
+</style>

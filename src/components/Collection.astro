@@ -1,0 +1,248 @@
+---
+/**
+ * The four things we make, side by side, each with what is inside and the
+ * price it starts at. A couple decides between them here and prices the one
+ * they chose below: "Price it" preselects it in the estimator.
+ */
+import { products, extras } from '../config';
+
+interface Props {
+  /** Show the extras grid under the products. */
+  withExtras?: boolean;
+  /** False on pages without the estimator: "Price it" then opens the home page's. */
+  local?: boolean;
+}
+const { withExtras = true, local = true } = Astro.props;
+---
+
+<div class="col">
+  <ol class="col__grid reveal--stagger">
+    {
+      products.map((p) => (
+        <li class:list={['col__card', { 'is-featured': p.badge }]}>
+          {p.badge && <span class="cap col__badge">{p.badge}</span>}
+          <h3 class="col__name">{p.name}</h3>
+          <p class="col__pitch">{p.pitch}</p>
+          <ul class="col__contents">
+            {p.contents.map((c) => <li>{c}</li>)}
+          </ul>
+          <div class="col__foot">
+            <span class="col__from">
+              <span class="cap">from</span>
+              <span class="col__price">${Math.min(...p.prices)}</span>
+              <span class="col__per">a {p.unit}, delivered</span>
+            </span>
+            <a class="col__price-it" href={local ? '#price' : `/?pick=${p.id}#price`} data-choose={p.id}>Price it →</a>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    withExtras && (
+      <div class="col__extras">
+        <h3 class="col__extras-title">And on the same delivery</h3>
+        <ul class="col__extras-list">
+          {extras.map((x) => (
+            <li>
+              <span class="col__x-name">{x.name}</span>
+              <span class="col__x-note">{x.note}</span>
+              <span class="col__x-price">from ${x.from} a {x.per}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2xl);
+  }
+
+  .col__grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-sm);
+  }
+
+  .col__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-xs);
+    padding: var(--sp-lg) var(--sp-md);
+    background: var(--c-paper);
+    border: var(--stroke-hair) solid var(--c-rule);
+  }
+
+  .col__card.is-featured {
+    border-color: var(--c-sea);
+    box-shadow: 0 0 0 1px var(--c-sea);
+  }
+
+  .col__badge {
+    position: absolute;
+    top: 0;
+    right: var(--sp-md);
+    transform: translateY(-50%);
+    background: var(--c-sea);
+    color: var(--c-paper);
+    padding: 4px 10px;
+  }
+
+  .col__name {
+    font-size: clamp(26px, 2.4vw, 32px);
+  }
+
+  .col__pitch {
+    font-size: 16.5px;
+    color: var(--c-body);
+    line-height: 1.6;
+  }
+
+  .col__contents {
+    list-style: none;
+    padding: 0;
+    margin: var(--sp-3xs) 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 auto;
+    font-size: 15.5px;
+    color: var(--c-body);
+  }
+
+  .col__contents li {
+    padding-left: 1.2em;
+    position: relative;
+  }
+
+  .col__contents li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 0.55em;
+    height: var(--stroke-hair);
+    background: var(--c-ochre);
+  }
+
+  .col__foot {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--sp-xs);
+    flex-wrap: wrap;
+    border-top: var(--stroke-hair) solid var(--c-rule);
+    padding-top: var(--sp-sm);
+    margin-top: var(--sp-xs);
+  }
+
+  .col__from {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .col__price {
+    font-family: var(--f-display);
+    font-size: 40px;
+    line-height: 1;
+    color: var(--c-sea);
+  }
+
+  .col__per {
+    font-size: 14px;
+    color: var(--c-quiet);
+  }
+
+  .col__price-it {
+    font-size: 16px;
+    color: var(--c-ink);
+    border-bottom: var(--stroke-hair) solid var(--c-ink);
+    padding-bottom: 2px;
+  }
+
+  .col__price-it:hover {
+    color: var(--c-sea);
+    border-color: var(--c-sea);
+  }
+
+  .col__extras {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-sm);
+  }
+
+  .col__extras-title {
+    font-size: clamp(26px, 2.6vw, 36px);
+  }
+
+  .col__extras-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: var(--stroke-hair) solid var(--c-rule);
+  }
+
+  .col__extras-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px var(--sp-sm);
+    padding-block: var(--sp-sm);
+    border-bottom: var(--stroke-hair) solid var(--c-rule);
+  }
+
+  .col__x-name {
+    font-family: var(--f-display);
+    font-size: 21px;
+  }
+
+  .col__x-note {
+    grid-column: 1;
+    font-size: 15px;
+    color: var(--c-quiet);
+  }
+
+  .col__x-price {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-size: 15.5px;
+    color: var(--c-sea);
+    white-space: nowrap;
+  }
+
+  /* On a phone the cards stack, so the one most couples order leads. */
+  @media (max-width: 699px) {
+    .col__card.is-featured {
+      order: -1;
+    }
+  }
+
+  @media (min-width: 700px) {
+    .col__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .col__extras-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--sp-xl);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .col__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>
