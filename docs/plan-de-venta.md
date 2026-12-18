@@ -40,9 +40,9 @@ Antes de escribir a planners: 9 publicaciones (3 por producto) y 3 historias
 destacadas: *Bags · Boxes · Planners*.
 
 ### 5. Costear los productos
-Llenar `docs/costos.csv` con precios reales de proveedor y cambiar los precios
-en `src/config.ts` (`products`, `extras`, `corporate`). Regla: costo × 3, nunca
-menos de 50–60 % de margen. Hoy los precios son estimados de mercado.
+`docs/costos.csv` ya trae costos de mayoreo encontrados en línea (dic 2026, ~19
+MXN/USD) y los precios de `src/config.ts` cumplen costo × 3 / margen ≥ 60 %.
+Falta: pedir cotización real a cada proveedor y corregir la fila si cambia.
 
 ---
 
@@ -124,5 +124,5 @@ Página `/corporate` ya publicada en la rama. A quién escribir:
 Mensaje:
 > Hi [name] — we're Riviera Made in Puerto Morelos. We make welcome boxes and
 > team kits with your logo, filled with things made in Quintana Roo, delivered
-> to the hotel before the group lands. From $38 a piece, 25 minimum, factura
+> to the hotel before the group lands. From $45 a piece, 25 minimum, factura
 > available. Could we send you a drawing with your logo? rivieramade.com/corporate

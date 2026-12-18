@@ -1,23 +1,40 @@
-producto,insumo,proveedor,costo_mxn_por_pieza,notas
-Printed Tote,Tote de manta personalizada,Fiubags / 88Bag,37,referencia Fiubags ~36.75 MXN
-Printed Tote,Tarjeta itinerario impresa,,,
-Printed Tote,Luggage tag,,,
-Welcome Bag,(todo lo de Printed Tote),,,
-Welcome Bag,Agua 355 ml con etiqueta,,,
-Welcome Bag,Bloqueador reef-safe mini,,,
-Welcome Bag,Repelente mini,,,
-Welcome Bag,Electrolitos (sobre),,,
-Welcome Bag,Snack local,,,
-Riviera Bag,(todo lo de Welcome Bag),,,
-Riviera Bag,Mezcal miniatura 50 ml,La Joya Mezcal u otro,30-75,rango de mayoreo encontrado
-Riviera Bag,Vainilla Papantla miniatura,Rancho Santa Beatriz,13.5-415,esencia vs extracto puro
-Riviera Bag,Abanico de palma personalizado,,,
-Riviera Bag,Kit para la cruda,,,
-Welcome Box,Caja rígida,Diseños de Cartón (Cancún 998 362 7607),,
-Welcome Box,Papel de seda + sello de cera,,,
-Welcome Box,Tarjetón,,,
-Welcome Box,Café local,,,
-Welcome Box,Chocolate mexicano,,,
-Welcome Box,Lentes de sol,,,
-Todos,Mano de obra (min por pieza x costo hora),,,
-Todos,Gasolina de entrega (por pedido),,,
+producto,insumo,costo_mxn,fuente / nota
+Printed Tote,Tote de manta personalizada,37,Fiubags ~36.75 MXN
+Printed Tote,Tarjeta itinerario impresa,12,rango 5-25 MXN
+Printed Tote,Luggage tag,20,rango 15-105 MXN
+Printed Tote,TOTAL,69,= 3.6 USD · precio 16/14/12 USD = 3.3-4.4x
+Welcome Bag,(Printed Tote),69,
+Welcome Bag,Agua 355 ml,5.5,caja de 24 ~120-134 MXN (Chedraui/Walmart/HEB)
+Welcome Bag,Etiqueta de agua,3,estimado
+Welcome Bag,Protector solar biodegradable 30 ml,47,desde 46.86 MXN c/u en 30 pzas
+Welcome Bag,Repelente 30 ml,30,rango 20-68 MXN
+Welcome Bag,Electrolitos (sobre),9,mayoreo 7.60-9.30 MXN
+Welcome Bag,Snack local,15,estimado (cacahuate/obleas/dulce típico)
+Welcome Bag,Armado (10 min a 100 MXN/h),17,estimado
+Welcome Bag,TOTAL,196,= 10.3 USD · precio 35/31/29 USD = 2.8-3.4x · margen 64-71%
+Riviera Bag,(Welcome Bag),196,
+Riviera Bag,Mezcal miniatura 50 ml,50,mayoreo 30-75 MXN
+Riviera Bag,Vainilla Papantla miniatura (esencia),25,13.50 MXN esencia · extracto puro sube mucho
+Riviera Bag,Abanico de palma personalizado,43,42.90 MXN con etiqueta y moño
+Riviera Bag,Kit para la cruda (pouch),35,estimado
+Riviera Bag,Etiquetas,5,estimado
+Riviera Bag,TOTAL,354,= 18.6 USD · precio 56/52/49 USD = 2.6-3.0x · margen 62-67%
+Welcome Box,Caja rígida con tapa personalizada,50,24-82 MXN por pieza en 100 pzas
+Welcome Box,Papel de seda + sello de cera,15,estimado
+Welcome Box,Tarjetón,15,estimado
+Welcome Box,Mezcal miniatura 50 ml,50,
+Welcome Box,Vainilla Papantla miniatura,25,
+Welcome Box,Café local 50 g,28,16-40 MXN por bolsita
+Welcome Box,Chocolate mexicano,20,estimado
+Welcome Box,Abanico de palma,43,
+Welcome Box,Lentes de sol,40,22-73 MXN
+Welcome Box,Kit para la cruda,35,
+Welcome Box,Armado (18 min),30,estimado
+Welcome Box,TOTAL,351,= 18.5 USD · precio 72/66/62 USD = 3.4-3.9x · margen 70-74%
+Extras,Abanico ceremonia,43,= 2.3 USD · precio 7 USD
+Extras,Recuerdo de salida (mezcal + etiqueta),55,= 2.9 USD · precio 9 USD
+Extras,Kit para la cruda,35,= 1.8 USD · precio 9 USD
+Corporate,Arrival Box,248,= 13 USD · precio 45 USD
+Corporate,Team Kit (termo con logo ~150),304,= 16 USD · precio 48 USD
+Corporate,Closing Gift,193,= 10 USD · precio 55 USD
+Todos,Gasolina de entrega,,por pedido; no incluida arriba

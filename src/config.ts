@@ -97,9 +97,9 @@ export type Product = {
 
 /**
  * The catalogue. Prices are delivered and assembled, in USD.
- * TODO(precios): placeholders sized to the market (USD 15–35 for a filled
- * tote, nobody local selling a rigid box). Re-check each one against the
- * real cost of its contents — the rule is cost × 3, never under 50% margin.
+ * Costed in docs/costos.csv from wholesale prices found in December 2026 at
+ * about 19 MXN to the dollar. The rule is cost × 3, never under a 60% margin.
+ * Re-check when a supplier quote comes back.
  */
 export const products: Product[] = [
   {
@@ -141,7 +141,7 @@ export const products: Product[] = [
       'Palm fan with your names',
       'Morning-after kit',
     ],
-    prices: [49, 45, 42],
+    prices: [56, 52, 49],
     unit: 'bag',
     units: 'bags',
     plural: 'Riviera bags',
@@ -167,12 +167,12 @@ export const products: Product[] = [
 
 /** Extras that ride on the same order and the same delivery. USD, from. */
 export const extras = [
-  { name: 'Ceremony fans', note: 'Printed with your names — the beach is hot at four', from: 4, per: 'fan' },
+  { name: 'Ceremony fans', note: 'Printed with your names — the beach is hot at four', from: 7, per: 'fan' },
   { name: 'Wedding stationery', note: 'Menus, place cards, table numbers, in the same hand as the bags', from: 3, per: 'guest' },
   { name: 'Welcome sign or seating chart', note: 'Printed, ready to stand on an easel', from: 140, per: 'piece' },
   { name: 'Wedding party boxes', note: 'For the bridesmaids and groomsmen, one by one', from: 75, per: 'box' },
   { name: 'Morning-after kit', note: 'A small pouch for the day after the party', from: 9, per: 'kit' },
-  { name: 'Going-home favour', note: 'Mezcal or vanilla miniature with your label', from: 8, per: 'guest' },
+  { name: 'Going-home favour', note: 'Mezcal or vanilla miniature with your label', from: 9, per: 'guest' },
 ];
 
 export const flagship = products.find((p) => p.id === 'bag')!;
@@ -254,7 +254,7 @@ export const planner = {
 
 /**
  * Corporate kits, sold by the piece with a company logo. USD, from.
- * TODO(precios): placeholders until costed, same rule as the catalogue.
+ * Costed in docs/costos.csv, same rule as the catalogue.
  */
 export const corporate = [
   {
@@ -267,7 +267,7 @@ export const corporate = [
     name: 'The Team Kit',
     pitch: 'For retreats and offsites — things people keep.',
     contents: ['Tote with your logo', 'Insulated thermos', 'Notebook and pen', 'Local coffee', 'Electrolytes for the heat'],
-    from: 38,
+    from: 48,
   },
   {
     name: 'The Closing Gift',
