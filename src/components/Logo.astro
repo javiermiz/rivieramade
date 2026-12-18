@@ -1,6 +1,6 @@
 ---
 /**
- * The wordmark: "riviera made" in lowercase, stitched underneath in blue
+ * The wordmark: "riviera made" in lowercase, stitched underneath in pink
  * thread — the same running stitch that closes the totes. One ink plus the
  * thread, so it prints in a single screen pass and embroiders as-is.
  */
@@ -41,5 +41,8 @@ const { size = 26, light = false } = Astro.props;
   }
   .logo--light {
     color: var(--c-ink-head);
+  }
+  .logo--light::after {
+    border-bottom-color: var(--c-pink-soft);
   }
 </style>

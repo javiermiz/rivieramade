@@ -31,7 +31,8 @@ import { whatsapp } from '../config';
     z-index: 50;
     display: block;
     text-align: center;
-    padding: 16px;
+    padding: 18px 16px;
+    min-height: 56px;
     border-radius: 4px;
     background: var(--c-ink);
     color: var(--c-ink-head);
@@ -44,9 +45,19 @@ import { whatsapp } from '../config';
   .sticky-cta.is-on {
     transform: none;
   }
+  .sticky-cta:active {
+    background: var(--c-sea);
+  }
+  /* Room at the foot of the page so the bar never covers the last line. */
+  :global(body:has(.sticky-cta) .foot) {
+    padding-bottom: calc(var(--sp-2xl) + 88px);
+  }
   @media (min-width: 900px) {
     .sticky-cta {
       display: none;
+    }
+    :global(body:has(.sticky-cta) .foot) {
+      padding-bottom: var(--sp-2xl);
     }
   }
 </style>

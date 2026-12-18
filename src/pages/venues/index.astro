@@ -72,7 +72,7 @@ const byTown = towns.map((town) => ({
           byTown.map(({ town, venues: list }) => (
             <div class="towns__row reveal">
               <dt>
-                <h2><a href={`/welcome-bags/${town.slug}`}>{town.name}</a></h2>
+                <h2><a class="tap" href={`/welcome-bags/${town.slug}`}>{town.name} →</a></h2>
                 <span class="towns__drive cap">
                   {town.measured ? '' : '~'}{town.minutes} min from the studio
                 </span>

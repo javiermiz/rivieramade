@@ -198,7 +198,21 @@ const { withExtras = true, local = true } = Astro.props;
     color: var(--c-quiet);
   }
 
+  /* The whole card answers the click, not just the words. */
+  .col__price-it::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+  }
+  .col__card {
+    cursor: pointer;
+  }
   .col__price-it {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
     font-size: 16px;
     color: var(--c-ink);
     border-bottom: var(--stroke-hair) solid var(--c-ink);

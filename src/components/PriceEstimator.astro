@@ -101,8 +101,8 @@ const initialTotal = initial * initialPrice;
     <a class="btn est__cta" href={whatsappFor(initial, flagship.plural)} data-cta-wa>
       Send these numbers on WhatsApp
     </a>
-    <a class="est__mail" href={mailtoFor(initial, flagship.plural)} data-cta>
-      or by email
+    <a class="btn btn--ghost est__cta" href={mailtoFor(initial, flagship.plural)} data-cta>
+      Or send them by email
     </a>
 
     <p class="est__more">
@@ -250,7 +250,7 @@ const initialTotal = initial * initialPrice;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-sm);
     background: var(--c-shell);
-    border: 2px dashed rgb(46 90 166 / 0.35);
+    border: 2px dashed rgb(180 45 94 / 0.4);
     border-radius: 8px;
     padding: var(--sp-lg) var(--sp-md);
   }
@@ -293,6 +293,7 @@ const initialTotal = initial * initialPrice;
   }
 
   .est__step {
+    flex: 0 0 56px;
     width: 56px;
     font-size: 22px;
     line-height: 1;
@@ -403,12 +404,6 @@ const initialTotal = initial * initialPrice;
     text-align: center;
   }
 
-  .est__mail {
-    align-self: center;
-    font-size: 15.5px;
-    color: var(--c-ochre);
-    border-bottom: var(--stroke-hair) solid rgb(201 138 75 / 0.5);
-  }
 
   /* The product picker: four cards that are really radios, so they work
      with a keyboard and without JavaScript. */

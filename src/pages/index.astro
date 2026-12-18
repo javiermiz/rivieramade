@@ -68,7 +68,7 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
           <span class="hero__note">For planners — printed with your studio's name.</span>
         </div>
         <p class="hero__couples rise" style="animation-delay:.3s">
-          Planning your own wedding? <a href={whatsapp}>Get a free drawing of your bag</a>
+          Planning your own wedding? <a class="tap" href={whatsapp}>Get a free drawing of your bag →</a>
         </p>
       </div>
       <div class="hero__photos rise" style="animation-delay:.12s">
@@ -206,8 +206,11 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
           A picture of the bag — names, date, colours — comes back the same day, at
           no cost, and it is yours to keep even if you go elsewhere.
         </p>
-        <a href={whatsapp} class="btn">Send it on WhatsApp →</a>
-        <a class="write__alt" href={mailto}>or write to {contact.email}</a>
+        <div class="write__ctas">
+          <a href={whatsapp} class="btn">Send it on WhatsApp →</a>
+          <a class="btn btn--ghost" href={mailto}>Email us instead</a>
+        </div>
+        <span class="write__alt">{contact.email} · {contact.phoneShown}</span>
       </div>
       <Shot class="write__shot reveal" src={toteLinen} alt="A printed welcome tote lying on linen" widths={[420, 800]} sizes="(min-width: 900px) 35vw, 100vw" />
     </div>
@@ -351,7 +354,7 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
     width: 22px;
     margin-left: 44px;
     vertical-align: middle;
-    border-top: 2px dashed var(--c-sand);
+    border-top: 2px dashed var(--c-pink-soft);
   }
   @keyframes ticker {
     to {
@@ -515,8 +518,21 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
     gap: var(--sp-md);
     align-items: flex-start;
   }
+  .write__ctas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-xs);
+    width: 100%;
+  }
   .write__alt {
-    font-size: 16px;
+    font-size: 15.5px;
+    color: var(--c-quiet);
+  }
+  @media (min-width: 700px) {
+    .write__ctas {
+      flex-direction: row;
+      width: auto;
+    }
   }
   .write__grid :global(.write__shot) {
     border-radius: 4px;

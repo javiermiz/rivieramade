@@ -2,7 +2,7 @@
    RIVIERA MADE — foundation
    Direction: "Taller" · desktop 1440px · mobile 375px
    Two sisters, made by hand, no pose. One family (Familjen Grotesk),
-   materials for colour — cotton canvas, kraft, charcoal ink, blue thread —
+   materials for colour — cotton canvas, kraft, charcoal ink, pink thread —
    and one ornament: the dashed stitch.
 
    Layout convention: section > container > content.
@@ -22,8 +22,10 @@
   --c-shell: #f6f1e8;   /* card stock */
   --c-mist: #e2d9c8;
   --c-ink: #262421;     /* carbón */
-  --c-sea: #2e5aa6;     /* hilo — the blue thread */
-  --c-ochre: #2e5aa6;   /* accents follow the thread */
+  --c-sea: #b42d5e;     /* hilo — the pink thread, 4.8:1 on canvas */
+  --c-ochre: #b42d5e;   /* accents follow the thread */
+  --c-pink-soft: #e8789f; /* the thread on charcoal, and the stitch */
+  --c-pink-wash: #f6dde5;
   --c-kraft-deep: #8a6a43;
 
   /* Text steps, each one checked for at least 4.5:1 on the canvas. */
@@ -33,7 +35,7 @@
   --c-rule: #c9bda8;
   --c-line: rgb(38 36 33 / 0.22);
 
-  --stitch: 2px dashed rgb(46 90 166 / 0.5);
+  --stitch: 2px dashed rgb(180 45 94 / 0.55);
 
   /* On the ink section only. */
   --c-ink-fg: #e9e2d4;
@@ -190,9 +192,21 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--c-ochre);
-  outline-offset: 4px;
+button:focus-visible,
+input:focus-visible,
+label:has(input:focus-visible) {
+  outline: 3px solid var(--c-sea);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* A link that stands on its own line is a target, not a word: at least
+   44 px tall so a thumb finds it. */
+.tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 6px;
 }
 
 /* ============================================================
@@ -314,7 +328,7 @@ button:focus-visible {
 
 .btn:hover {
   background: var(--c-sea);
-  color: var(--c-paper);
+  color: #fff;
 }
 
 .btn--light {
@@ -323,8 +337,20 @@ button:focus-visible {
 }
 
 .btn--light:hover {
-  background: var(--c-sand);
+  background: var(--c-pink-soft);
   color: var(--c-ink);
+}
+
+/* The second choice beside a main button: same size, outlined. */
+.btn--ghost {
+  background: transparent;
+  color: var(--c-ink);
+  box-shadow: inset 0 0 0 2px var(--c-ink);
+}
+.btn--ghost:hover {
+  background: var(--c-pink-wash);
+  color: var(--c-ink);
+  box-shadow: inset 0 0 0 2px var(--c-sea), 0 10px 24px -14px rgb(38 36 33 / 0.45);
 }
 
 /* Full width where it is the only thing on the line, natural width once
@@ -357,8 +383,8 @@ button:focus-visible {
     box-shadow 0.25s var(--ease-out);
 }
 .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px -12px rgb(38 36 33 / 0.55);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -14px rgb(180 45 94 / 0.7);
 }
 .btn:active {
   transform: translateY(0);

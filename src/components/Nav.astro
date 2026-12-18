@@ -41,6 +41,25 @@ import Logo from './Logo.astro';
     color: var(--c-ink);
     font-size: 15.5px;
     font-weight: 500;
+    padding: 12px 6px;
+  }
+  .nav__link--cta {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px !important;
+    border-radius: 4px;
+    background: var(--c-ink);
+    color: var(--c-ink-head) !important;
+    transition: background 0.25s var(--ease-out);
+  }
+  .nav__link--cta:hover {
+    background: var(--c-sea);
+  }
+  .nav__mark {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
   }
   .nav__link:hover {
     color: var(--c-sea);
@@ -49,7 +68,6 @@ import Logo from './Logo.astro';
     display: none;
   }
   .nav__link--cta {
-    color: var(--c-sea);
     font-weight: 600;
   }
 
