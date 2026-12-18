@@ -251,3 +251,28 @@ export const planner = {
   commission: 10,
   tradeDiscount: 15,
 };
+
+/**
+ * Corporate kits, sold by the piece with a company logo. USD, from.
+ * TODO(precios): placeholders until costed, same rule as the catalogue.
+ */
+export const corporate = [
+  {
+    name: 'The Arrival Box',
+    pitch: 'For incentive groups and resort arrivals.',
+    contents: ['Rigid box with your logo and a wax seal', 'Itinerary or welcome card', 'Local coffee and Mexican chocolate', 'Reef-safe sunscreen', 'Palm fan'],
+    from: 45,
+  },
+  {
+    name: 'The Team Kit',
+    pitch: 'For retreats and offsites — things people keep.',
+    contents: ['Tote with your logo', 'Insulated thermos', 'Notebook and pen', 'Local coffee', 'Electrolytes for the heat'],
+    from: 38,
+  },
+  {
+    name: 'The Closing Gift',
+    pitch: 'For developers and agents, one box at a time.',
+    contents: ['Rigid box with your logo', 'Miniature mezcal and Papantla vanilla', 'Local coffee', 'Card in your words'],
+    from: 55,
+  },
+];

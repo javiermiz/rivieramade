@@ -1,0 +1,251 @@
+---
+/**
+ * Corporate gifts: the same welcome box, with a company's logo instead of a
+ * couple's names. Written for the people who buy them here — resort group
+ * sales teams, incentive-trip organisers, real-estate developers and
+ * companies holding a retreat on this coast.
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { contact, deliversTo, site, origin, whatsappNumber, corporate } from '../config';
+
+const wa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  "Hello — we're [company] and need about [number] welcome gifts with our logo for [event] on [date] in [town].",
+)}`;
+
+const mail = `mailto:${contact.email}?subject=${encodeURIComponent(
+  'Corporate welcome gifts',
+)}&body=${encodeURIComponent(`Hello —
+
+We're [company] and need about [number] welcome gifts with our logo
+for [event] on [date] at [hotel/town].
+
+Could you send us a proposal?
+
+Thank you,
+[name]`)}`;
+
+const who = [
+  ['Incentive trips', 'A box in every room before the group lands — logo, itinerary card, and something from here.'],
+  ['Resort group sales', 'An arrival gift you can add to a group quote without sourcing it yourself.'],
+  ['Retreats and offsites', 'A team kit that people actually take home: a thermos, a notebook, local coffee.'],
+  ['Real estate & developers', 'A closing or open-house gift from Tulum, Playa or Puerto Morelos, made in Quintana Roo.'],
+];
+
+const terms = [
+  ['Minimum', 'Twenty-five pieces'],
+  ['Proof', 'A drawing with your logo within a day, free'],
+  ['Lead time', 'Three to four weeks · faster when the date needs it, ask first'],
+  ['Invoice', 'Factura (CFDI) available for Mexican companies'],
+  ['Delivery', `${deliversTo.join(', ')} — to the hotel, the office or the villa`],
+];
+---
+
+<Base
+  title={`Corporate welcome gifts · Cancún & Riviera Maya | ${site.name}`}
+  description="Welcome boxes and team kits with your logo, made in Puerto Morelos and delivered to hotels, offices and villas from Cancún to Tulum. Factura available."
+  path="/corporate"
+  schemaNodes={[
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+        { '@type': 'ListItem', position: 2, name: 'Corporate gifts', item: `${origin}/corporate` },
+      ],
+    },
+  ]}
+>
+  <Nav />
+
+  <section class="section hero">
+    <div class="container"><div class="hero__text">
+      <span class="cap">Corporate & group gifts</span>
+      <h1>Your logo, already in the room.</h1>
+      <p class="hero__lede">
+        Welcome boxes and team kits for groups arriving on this coast, printed with
+        your logo, filled with things made in Quintana Roo, and delivered to the
+        hotel before your people land.
+      </p>
+      <div class="hero__cta">
+        <a href={wa} class="btn">Ask for a proposal on WhatsApp</a>
+        <a href={mail} class="hero__note">or by email</a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section kits">
+    <div class="container">
+      <ol class="kits__grid">
+        {
+          corporate.map((k) => (
+            <li class="kits__card">
+              <h2 class="kits__name">{k.name}</h2>
+              <p class="kits__pitch">{k.pitch}</p>
+              <ul class="kits__contents">
+                {k.contents.map((c) => <li>{c}</li>)}
+              </ul>
+              <p class="kits__from">
+                <span class="cap">from</span> <span class="kits__price">${k.from}</span> a piece
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section who">
+    <div class="container">
+      <h2 class="who__head">Who orders them</h2>
+      <dl class="who__list">
+        {
+          who.map(([t, d]) => (
+            <div class="who__row">
+              <dt><h3>{t}</h3></dt>
+              <dd>{d}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section terms">
+    <div class="container">
+      <h2>The terms, in one place</h2>
+      <dl class="terms__list">
+        {
+          terms.map(([label, value]) => (
+            <div class="terms__row">
+              <dt class="cap">{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <a href={wa} class="btn terms__cta">Ask for a proposal</a>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
+
+<style>
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-lg);
+    max-width: 62ch;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 6vw, 88px);
+    max-width: 14ch;
+  }
+  .hero__lede {
+    font-size: 19px;
+    color: var(--c-body);
+    line-height: 1.7;
+  }
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-sm) var(--sp-lg);
+  }
+  .hero__note {
+    font-size: 16px;
+    color: var(--c-ochre);
+    border-bottom: var(--stroke-hair) solid rgb(201 138 75 / 0.5);
+  }
+
+  .kits__grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-sm);
+  }
+  .kits__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-xs);
+    padding: var(--sp-lg) var(--sp-md);
+    background: var(--c-paper);
+    border: var(--stroke-hair) solid var(--c-rule);
+  }
+  .kits__name {
+    font-size: clamp(26px, 2.4vw, 32px);
+  }
+  .kits__pitch {
+    font-size: 16.5px;
+    color: var(--c-body);
+  }
+  .kits__contents {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 auto;
+    font-size: 15.5px;
+    color: var(--c-body);
+  }
+  .kits__contents li::before {
+    content: '— ';
+    color: var(--c-ochre);
+  }
+  .kits__from {
+    border-top: var(--stroke-hair) solid var(--c-rule);
+    padding-top: var(--sp-sm);
+    color: var(--c-quiet);
+    font-size: 15px;
+  }
+  .kits__price {
+    font-family: var(--f-display);
+    font-size: 36px;
+    color: var(--c-sea);
+  }
+
+  .who__head,
+  .terms h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    margin-bottom: var(--sp-lg);
+  }
+  .who__row,
+  .terms__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-2xs);
+    border-top: var(--stroke-hair) solid var(--c-rule);
+    padding-block: var(--sp-md);
+  }
+  .who__row h3 {
+    font-size: clamp(22px, 2.2vw, 28px);
+  }
+  .who__row dd,
+  .terms__row dd {
+    margin: 0;
+    font-size: 17px;
+    color: var(--c-body);
+  }
+  .terms {
+    background: var(--c-sand);
+  }
+  .terms__cta {
+    margin-top: var(--sp-xl);
+  }
+
+  @media (min-width: 900px) {
+    .kits__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .who__row,
+    .terms__row {
+      grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+      gap: var(--sp-3xl);
+    }
+  }
+</style>
