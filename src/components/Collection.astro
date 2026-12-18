@@ -4,16 +4,13 @@
  * price it starts at. A couple decides between them here and prices the one
  * they chose below: "Price it" preselects it in the estimator.
  */
-import { Image } from 'astro:assets';
+import Concept from './Concept.astro';
 import { products, extras } from '../config';
-import tote from '../assets/concept-tote.jpg';
-import bag from '../assets/concept-bag.jpg';
-import riviera from '../assets/concept-riviera.jpg';
-import box from '../assets/concept-box.jpg';
+import tote from '../assets/product-tote.jpg';
+import bag from '../assets/product-bag.jpg';
+import riviera from '../assets/product-riviera.jpg';
+import box from '../assets/product-box.jpg';
 
-// Generated concepts, not photographs of past orders: each card says so.
-// Swap them for photographs of the real samples as soon as those exist
-// (docs/lista-de-fotos.md).
 const concepts: Record<string, ImageMetadata> = { tote, bag, riviera, box };
 
 interface Props {
@@ -32,17 +29,13 @@ const { withExtras = true, local = true } = Astro.props;
         <li class:list={['col__card', { 'is-featured': p.badge }]}>
           {p.badge && <span class="cap col__badge">{p.badge}</span>}
           {concepts[p.id] && (
-            <figure class="col__img">
-              <Image
-                src={concepts[p.id]}
-                alt={`Concept of ${p.name}: ${p.contents.join(', ')}`}
-                widths={[360, 560, 895]}
-                sizes="(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 92vw"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="col__concept">Concept · yours is drawn for your wedding</figcaption>
-            </figure>
+            <Concept
+              class="col__img"
+              src={concepts[p.id]}
+              alt={`Concept of ${p.name}: ${p.contents.join(', ')}`}
+              ratio="4 / 5"
+              caption="Concept · yours is drawn for your wedding"
+            />
           )}
           <h3 class="col__name">{p.name}</h3>
           <p class="col__pitch">{p.pitch}</p>
@@ -137,39 +130,8 @@ const { withExtras = true, local = true } = Astro.props;
     }
   }
 
-  .col__img {
-    position: relative;
-    margin: 0 0 var(--sp-2xs);
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    border-radius: 4px;
-    background: var(--c-paper);
-  }
-  .col__img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s var(--ease-out);
-  }
-  .col__card:hover .col__img img {
-    transform: scale(1.05);
-  }
-  .col__concept {
-    position: absolute;
-    left: 8px;
-    bottom: 8px;
-    padding: 3px 8px;
-    border-radius: 3px;
-    background: rgb(38 36 33 / 0.8);
-    color: var(--c-shell);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.4;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .col__card:hover .col__img img {
-      transform: none;
-    }
+  .col__card :global(.col__img) {
+    margin-bottom: var(--sp-2xs);
   }
 
   .col__card.is-featured {

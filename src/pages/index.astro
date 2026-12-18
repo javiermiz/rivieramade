@@ -24,6 +24,12 @@ const plannerWa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   "Hello — I'm a wedding planner at [studio]. I'd like your planner terms and a sample set.",
 )}`;
 
+import Concept from '../components/Concept.astro';
+import step1 from '../assets/step-1.jpg';
+import step2 from '../assets/step-2.jpg';
+import step3 from '../assets/step-3.jpg';
+import step4 from '../assets/step-4.jpg';
+const stepImages = [step1, step2, step3, step4];
 const steps = [
   { n: '01', title: 'Send the date', body: 'Names, colours, venue and roughly how many.' },
   { n: '02', title: 'See a drawing', body: 'Back the same day, free, yours to keep.' },
@@ -98,8 +104,9 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
   <section id="how" class="steps" aria-label="How it works">
     <ol class="steps__row">
       {
-        steps.map((s) => (
+        steps.map((s, i) => (
           <li class="steps__item">
+            <Concept class="steps__img" src={stepImages[i]} alt={`${s.title}: ${s.body}`} ratio="4 / 3" />
             <span class="cap steps__n">{s.n}</span>
             <h2 class="steps__title">{s.title}</h2>
             <p>{s.body}</p>
@@ -391,6 +398,9 @@ const deliveryLine = `We drive to ${deliversTo.slice(0, -1).join(', ')} and ${de
   }
   .steps__item:last-child {
     border-bottom: 0;
+  }
+  .steps__item :global(.steps__img) {
+    margin-bottom: var(--sp-xs);
   }
   .steps__item {
     transition: background 0.3s var(--ease-out);
